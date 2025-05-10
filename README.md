@@ -28,8 +28,8 @@ exception `NoSuchCodeException`.
 
 **💡 Hint**:
 
-- use the `Person` class (already privided) to represent the person
-- use the *repository* pattern (alredy provided)
+- use the `Person` class (already provided) to represent the person
+- use the *repository* pattern (already provided)
     - a `PersonRepository` class that provides the basic ORM-related operations
     - a `personRepository` object in the facade class that wraps the collection of Person objects
 

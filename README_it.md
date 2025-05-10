@@ -12,7 +12,7 @@ Per consentire il test, è necessario usare la classe `JPAUtil` per ottenere gli
 
 ## R1 - Sottoscrizione
 
-L'interazione con il sistema avviene tramite la classe `Social`.
+L'interazione con il sistema avviene tramite la classe facade `Social`.
 
 È possibile registrare un nuovo account tramite il metodo
 `addPerson()` che accetta come parametri un codice univoco, nome e
@@ -29,9 +29,9 @@ un'eccezione di `NoSuchCodeException`.
 **💡 Suggerimento**:
 
 - usare la classe `Person` (già fornita) per rappresentare le persone
-- use the *repository* pattern (alredy provided)
-    - a `PersonRepository` class that provides the basic ORM-related operations
-    - a `personRepository` object in the facade class that wraps the collection of Person objects
+- usare il patterm *repository* (già fornito)
+    - una classe `PersonRepository` che fornisce le operazioni ORM base
+    - un oggetto `personRepository` dentro classe facade che incapsula la collezione if oggetti persona
 
 
 ## R2 - Amicizia

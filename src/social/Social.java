@@ -2,6 +2,10 @@ package social;
 
 import java.util.*;
 
+/**
+ * Facade class for the social network system.
+ * 
+ */
 public class Social {
 
   private PersonRepository personRepository = new PersonRepository();
@@ -15,8 +19,9 @@ public class Social {
    * @throws PersonExistsException in case of duplicate code
    */
   public void addPerson(String code, String name, String surname) throws PersonExistsException {
-    if (personRepository.findById(code).isPresent())    // check if db already contains the code
+    if (personRepository.findById(code).isPresent()){    // check if db already contains the code
         throw new PersonExistsException();
+    }
     Person person = new Person(code, name, surname);    // create the person as a POJO
     personRepository.save(person);                      // save it to db
   }
@@ -35,10 +40,10 @@ public class Social {
   }
 
   /**
-   * Define a friendship relationship between to persons given their codes.
+   * Define a friendship relationship between two persons given their codes.
    * 
-   * Friendship is bidirectional: if person A is friend of a person B, that means
-   * that person B is a friend of a person A.
+   * Friendship is bidirectional: if person A is adding as friend person B, that means
+   * that person B automatically adds as friend person A.
    * 
    * @param codePerson1 first person code
    * @param codePerson2 second person code
@@ -157,7 +162,7 @@ public class Social {
   /**
    * add a new post by a given account
    * 
-   * @param author the id of the post author
+   * @param authorCode the id of the post author
    * @param text   the content of the post
    * @return a unique id of the post
    */
