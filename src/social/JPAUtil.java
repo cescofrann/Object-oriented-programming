@@ -6,7 +6,7 @@ import jakarta.persistence.Persistence;
 
 /**
  * Utility class to interact with the JPA factory classes.
- * 
+ * <p>
  * This class is used by {@link GenericRepository} to create
  * and release the the {@link jakarta.persistence.EntityManager}
  * for the db.

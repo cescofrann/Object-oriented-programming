@@ -12,8 +12,8 @@ import jakarta.persistence.EntityTransaction;
  * This class represent a generic repository, and can be used 
  * to implement the ORM repository pattern.
  * <br>
- * This class allows performin the CRUD (Create Retrieve Update and Delete)
- * operations for a specific entity throug the JPA API.
+ * This class allows performing the CRUD (Create Retrieve Update and Delete)
+ * operations for a specific entity through the JPA API.
  * <p>
  * The recommended use involves:
  * <ul>

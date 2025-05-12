@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class Social {
 
-  private PersonRepository personRepository = new PersonRepository();
+  private final PersonRepository personRepository = new PersonRepository();
   
   /**
    * Creates a new account for a person
@@ -33,7 +33,7 @@ public class Social {
    * 
    * @param code account code
    * @return the information of the person
-   * @throws NoSuchCodeException
+   * @throws NoSuchCodeException if a person with that code does not exist
    */
   public String getPerson(String code) throws NoSuchCodeException {
     return null; // TO BE IMPLEMENTED
@@ -41,7 +41,7 @@ public class Social {
 
   /**
    * Define a friendship relationship between two persons given their codes.
-   * 
+   * <p>
    * Friendship is bidirectional: if person A is adding as friend person B, that means
    * that person B automatically adds as friend person A.
    * 
@@ -56,8 +56,7 @@ public class Social {
 
   /**
    * Retrieve the collection of their friends given the code of a person.
-   * 
-   * 
+   *
    * @param codePerson code of the person
    * @return the list of person codes
    * @throws NoSuchCodeException in case the code does not exist
@@ -71,7 +70,7 @@ public class Social {
    * Creates a new group with the given name
    * 
    * @param groupName name of the group
-   * @throws GroupExistsException
+   * @throws GroupExistsException if a group with given name does not exist
    */
   public void addGroup(String groupName) throws GroupExistsException {
     // TO BE IMPLEMENTED
@@ -81,7 +80,7 @@ public class Social {
    * Deletes the group with the given name
    * 
    * @param groupName name of the group
-   * @throws NoSuchCodeException
+   * @throws NoSuchCodeException if a group with given name does not exist
    */
   public void deleteGroup(String groupName) throws NoSuchCodeException {
     // TO BE IMPLEMENTED
@@ -91,8 +90,8 @@ public class Social {
    * Modifies the group name
    * 
    * @param groupName name of the group
-   * @throws NoSuchCodeException
-   * @throws GroupExistsException
+   * @throws NoSuchCodeException if the original group name does not exist
+   * @throws GroupExistsException if the target group name already exist
    */
   public void updateGroupName(String groupName, String newName) throws NoSuchCodeException, GroupExistsException {
     // TO BE IMPLEMENTED
@@ -173,7 +172,6 @@ public class Social {
   /**
    * retrieves the content of the given post
    * 
-   * @param author the author of the post
    * @param pid    the id of the post
    * @return the content of the post
    */
@@ -184,11 +182,10 @@ public class Social {
   /**
    * retrieves the timestamp of the given post
    * 
-   * @param author the author of the post
    * @param pid    the id of the post
    * @return the timestamp of the post
    */
-  public long getTimestamp(/* String author, */ String pid) {
+  public long getTimestamp(String pid) {
     return -1; // TO BE IMPLEMENTED
   }
 
@@ -205,9 +202,8 @@ public class Social {
   }
 
   /**
-   * returns the paginated list of post of friends
-   * 
-   * the returned list contains the author and the id of a post separated by ":"
+   * returns the paginated list of post of friends.
+   * The returned list contains the author and the id of a post separated by ":"
    * 
    * @param author     author of the post
    * @param pageNo     page number (starting at 1)
