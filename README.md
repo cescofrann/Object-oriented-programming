@@ -15,7 +15,7 @@ objects via the `getEntityManager()` method.
 
 The interaction with the system is made using class `Social`.
 
-You can register new account using method `addPerson()` which receives
+You can register a new account using the method `addPerson()` which receives
 as parameters a unique code, name and surname.
 
 The method throws the exception `PersonExistsException` if the code
@@ -35,9 +35,9 @@ exception `NoSuchCodeException`.
 
 ## R2 - Friends
 
-Any person, registered in the social, should have possibility to add
+Any person, registered in the social, should have the possibility to add
 friends. Friendship is bidirectional: if person A is friend of a person
-B, that means that person B is a friend of a person A.
+B, that means that person B is a friend of person A.
 
 Friendship is created using method `addFriendship()` that receives as arguments the
 codes of both persons. The method throws the exception `NoSuchCodeException`
@@ -51,8 +51,8 @@ person has no friends, an empty collection is returned.
 
 ## R3 - Groups
 
-It is possible to register a new group using method `addGroup()`. Name
-of the group should be a singleword and must be unique. A `GroupExistsException` is thrown if the group name already exists.
+It is possible to register a new group using method `addGroup()`. The name
+of the group should be a single word and must be unique. A `GroupExistsException` is thrown if the group name already exists.
 
 The `updateGroupName()` method allows modifying the name of an existing group. It takes as parameters the current name of the group and the new desired name. A `GroupExistsException` is thrown if the new group name already exists, and a `NoSuchCodeException` is thrown if the current group name does not exist.
 
@@ -67,19 +67,19 @@ that receives as arguments the code of the person and the name of the
 group. In case the code of the person, or the name of the group are
 not found a `NoSuchCodeException` is thrown.
 
-Method `listOfPeopleInGroup()` returns collection of codes of people
-subscribed to a given group. Returns null if the group does not exist.
+Method `listOfPeopleInGroup()` returns a collection of codes of people
+subscribed to a given group. It returns null if the group does not exist.
 
 ## R4 - Statistics
 
-Method `personWithLargestNumberOfFriends()` returns code of a person
+Method `personWithLargestNumberOfFriends()` returns the code of a person
 that has the largest amount of friends (first level). Do not consider the
 case of ties.
 
-Method `largestGroup()` returns name of the group with the largest number
+Method `largestGroup()` returns the name of the group with the largest number
 of members. Do not consider the case of ties.
 
-Method `personInLargestNumberOfGroups()` returns code of a person that
+Method `personInLargestNumberOfGroups()` returns the code of a person that
 is subscribed to the largest number of groups. Do not consider the case of
 ties.
 
@@ -94,14 +94,14 @@ Given a post id it is possible to get:
 - the timestamp with `getTimestamp()`,
 - the text content with `getPostContent()`.
 
-The timestamp of the post is the current system time at the momento fo the post
+The timestamp of the post is the current system time at the momento of the post
 creation (retrieved through `System.currentTimeMillis()`).
 
 The paginated list of all posts of _a given user_ can be retrieved using the method
 `getPaginatedUserPosts()` that accepts the user id, the page number (1 is the first)
 and the page length. The method returns the ids of the posts sorted by
 descending timestamp. The list is split into pages, each containing a
-number of posts specified by the page-length.
+number of posts specified by the page length.
 E.g. if page length is 5 and page is 2, then posts with position 6 to 10 are returned.
 Post are sorted by descenging timestamp, i.e., most recent first.
 
