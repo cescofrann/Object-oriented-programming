@@ -10,7 +10,7 @@ class Person {
   private String name;
   private String surname;
 
-  public Person() {
+  Person() {
     // default constructor is needed by JPA
   }
 
