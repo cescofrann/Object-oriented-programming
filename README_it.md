@@ -9,6 +9,13 @@ L'applicazione deve permettere di definire le materie prime, di utilizzarle come
 
 Tutte le classi devono trovarsi nel package `diet`.
 
+Si deve usare il processo [GitFlow](https://git-oop.polito.it/labs/docs/-/blob/main/Git/GitFlow_en.md), il branch `main` di questo repository è protetto in modo da non consentire un push di commit diretto su di esso ma permettere solamente di aprire *merge request* e poi di effettuare il merge del branch relativo.
+La revisione del codice sarà svolta dallo stesso autore usando la [review checklist](ReviewChecklist.md) come linea guida.
+Si tenga presente che il progetto è configurato in modo da consentire il merge di una MR solo se la pipeline passa e tutti i thread sono risolti.
+
+È richiesto di sviluppare i requisiti in maniera incrementale, es. R2 dopo aver fatto il merge della Merge Request di R1.
+Si deve creare una merge request ed il branch relativo solo dopo aver fatto il merge della MR del requisito precedente.
+
 
 ## R1 - Materie Prime
 
@@ -27,7 +34,7 @@ Nel caso delle materie prime i valori nutritivi sono espressi sempre per 100 gra
 
 È possibile considerare anche prodotti preconfezionati (ad esempio un cono gelato). I prodotti vengono definiti tramite il metodo `defineProduct()` della classe Food che riceve come parametri il nome, le kilo-calorie totali, le proteine, i carboidrati e i grassi che esprimono i valori complessivi per il prodotto (ovvero non per 100 g). Si può assumere che il nome del prodotto sia univoco.
 
-Per avere informazioni sui prodotti si utilizza il metodo `products()` della classe Food che restituisce la collezione dei prodotti in ordine alfabetico. Per otterenere le informazioni su uno specifico prodotto ci si avvale del metodo `getProduct()` della classe Food che riceve come parametro il nome e restituisce il prodotto corrispondente.
+Per avere informazioni sui prodotti si utilizza il metodo `products()` della classe Food che restituisce la collezione dei prodotti in ordine alfabetico. Per ottenere le informazioni su uno specifico prodotto ci si avvale del metodo `getProduct()` della classe Food che riceve come parametro il nome e restituisce il prodotto corrispondente.
 
 Gli elementi restituiti dai due metodi precedenti implementano l'interfaccia `NutritionalElement` (descritta al punto precedente); i valori sono espressi per prodotto intero, perciò il metodo `per100g()`, in tal caso, restituisce false.
 
@@ -65,7 +72,6 @@ Inoltre la classe `Menu` implementa l'interfaccia `NutritionalElement`; in quest
 ## R5 - Ristorante
 
 La gestione dei ristoranti è effettuata trami la classe `Takeaway` che rappresenta una catena di ristoranti.
-Il costruttore accetta un riferimento a un oggetto `Food` in modo da poter definire ingredienti e prodotti una volta per tutte.
 
 I ristoranti possono essere creati tramite il metodo `addRestaurant()` che accetta il nome del ristorante e restituisce un oggetto di tipo `Restaurant`. Il cui metodo getter `getName()` restituisce il nome. Il metodo `restaurants()` della classe `Takeaway` restituisce il nome di tutti i ristoranti registrati nella catena.
 
@@ -84,7 +90,7 @@ Per ottenere i clienti disponibili è possibile utilizzare il metodo `customers(
 
 ## R7 - Ordini
 
-Un utente registrato può effettuare un ordine in uno dei ristoranti disponibili. Per tale scopo il metodo `createOrder()` accetta come argomenti l'oggetto `Customer` che effettua l'ordine, il nome del ristorante (String) e l'orario di consegna desiderato. Inoltre, se per un certo ordine l'orario di consegna è al di fuori dell'orario di servizio del ristorante, l'orario di consegna è impostato alla prima ora di apertura successiva (es., facendo un ordine per un ristorante con orario di servizio dalle 8:15 alle 14:00 e dalle 19:00 alle 00:00, e richiedendo una consegna per le 15:30, l'orario di consegna sarà impostato alle 19:00).
+Un utente registrato può effettuare un ordine in uno dei ristoranti disponibili. Per tale scopo il metodo `createOrder()` accetta come argomenti l'oggetto `Customer` che effettua l'ordine, il nome del ristorante (String) e l'orario di consegna desiderato (con lo stesso formato descritto in [R5](#r5---ristorante)). Inoltre, se per un certo ordine l'orario di consegna è al di fuori dell'orario di servizio del ristorante, l'orario di consegna è impostato alla prima ora di apertura successiva (es., facendo un ordine per un ristorante con orario di servizio dalle 8:15 alle 14:00 e dalle 19:00 alle 00:00, e richiedendo una consegna per le 15:30, l'orario di consegna sarà impostato alle 19:00).
 
 Un ordine può essere in uno dei seguenti stati: `ORDERED`, `READY` e `DELIVERED`, accessibile attraverso i metodi setter e getter `setStatus()` e `getStatus()` (`ORDERED` è lo stato di default). Inoltre, il tipo di pagamento di un ordine può essere: `PAID`, `CASH` o `CARD`, accessibile attraverso i metodi setter e getter `setPaymentMethod()` e `getPaymentMethod()` (`CASH` è il pagamento di default).
 
@@ -102,7 +108,7 @@ Quando un ordine è stampato, deve essere formattato come segue:
 
 I menù sono ordinati per nome e sono riportati, uno per linea, preceduti da una tabulazione ('\t').
 
-Attenzione: Se un certo menù è già stato aggiunto ad un ordine, l'usarlo di nuovo come argomento di `addMenus()` deve sovrascrivere la quantità definita in precedenza.
+Attenzione: Se un certo menù è già stato aggiunto a un ordine, l'usarlo di nuovo come argomento di `addMenus()` deve sovrascrivere la quantità definita in precedenza.
 
 
 ## R8 - Informazioni
@@ -119,8 +125,8 @@ Napoli, Ralph Fiennes : (19:00):
 	M6->1
 ```
 
-La lista è ordinata per nome del ristorante, nome dell'utente ed orario di consegna.
+La lista è ordinata per nome del ristorante, nome dell'utente e orario di consegna.
 
 ---
 
-Versione 1.0.1 - 2024-04-04
+Versione 1.1.0 - 2025-10-26

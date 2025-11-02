@@ -1,31 +1,28 @@
 package example;
-import static org.junit.Assert.*;
 
 import java.util.Collection;
 
-import org.junit.Before;
-import org.junit.Test;
+import diet.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static it.polito.oop.test.TestBranchUtils.*;
 
-import diet.Food;
-import diet.Order;
-import diet.Menu;
-import diet.Restaurant;
-import diet.Takeaway;
-import diet.Customer;
 import diet.Order.OrderStatus;
 import diet.Order.PaymentMethod;
 
 
-public class TestExampleExt {
+class TestExampleExt {
 
 	private Food foods;
 	private Takeaway takeaway;
 	private Menu menu1, menu2, menu3, menu4, menu5, menu6;
 
-	@Before
-	public void setUp() {
+	@BeforeEach
+	void setUp() {
+		assumeRequirementAtLeast(5);
 		foods = new Food();
-		takeaway = new Takeaway(foods);
+		takeaway = new Takeaway();
 
 		foods.defineRawMaterial("Sugar", 400, 0, 100, 0);
 		foods.defineRawMaterial("Mais", 70, 2.7, 12, 1.3);
@@ -62,8 +59,11 @@ public class TestExampleExt {
 		foods.defineProduct("Crackers", 111, 2.6, 17.2, 3.5);
 
 		// RECIPES
-		failNull("Missing recipe",foods.createRecipe("Pasta and Nutella"))
-			.addIngredient("Pasta", 70).addIngredient("Nutella", 30);
+        Recipe r = foods.createRecipe("Pasta and Nutella");
+
+        assertNotNull(foods.createRecipe("Pasta and Nutella"), "Missing recipe");
+
+		r.addIngredient("Pasta", 70).addIngredient("Nutella", 30);
 
 		foods.createRecipe("Pasta al Ragu").addIngredient("Pasta", 350).addIngredient("Onion", 100)
 				.addIngredient("Garlic", 40).addIngredient("Tomato sauce", 250).addIngredient("Red wine", 50)
@@ -98,55 +98,57 @@ public class TestExampleExt {
 	}
 
 	@Test
-	public void testR5() {
-		Takeaway takeaway = new Takeaway(foods);
+	void testR5() {
+		assumeRequirementAtLeast(5);
+
 		Restaurant r1 = takeaway.addRestaurant("Napoli");
 
-		assertNotNull("Missing restaurant", r1);
-		assertEquals("Wrong restaurant name", "Napoli", r1.getName());
+		assertNotNull(r1, "Missing restaurant");
+		assertEquals("Napoli", r1.getName(), "Wrong restaurant name");
 
 		r1.setHours("08:00", "14:00", "19:00", "23:59");
 		Restaurant r2 = takeaway.addRestaurant("Roma");
 		r2.setHours("08:45", "13:30", "18:20", "23:00");
 
 		Collection<String> restaurants = takeaway.restaurants();
-		assertEquals("Wrong number of restaurants", 2, restaurants.size());
+		assertEquals(2, restaurants.size(), "Wrong number of restaurants");
 
-		assertTrue("Should be open", r1.isOpenAt("12:00"));
-		assertFalse("Should be closed", r2.isOpenAt("17:00"));
+		assertTrue(r1.isOpenAt("12:00"), "Should be open");
+		assertFalse(r2.isOpenAt("17:00"), "Should be closed");
 
-		Menu menu1 = foods.createMenu("M1");
-		r1.addMenu(menu1);
+		Menu m1 = foods.createMenu("M1");
+		r1.addMenu(m1);
 		Menu m = r1.getMenu("M1");
 
-		assertNotNull("Missing menu", m);
+		assertNotNull(m, "Missing menu");
 	}
 
 	@Test
-	public void testR6() {
-		Takeaway takeaway = new Takeaway(foods);
+	void testR6() {
+		assumeRequirementAtLeast(6);
 
-		// Registering new users
 		Customer c1 = takeaway.registerCustomer("Ralph", "Fiennes", "r.fiennes@gmail.com", "333413493");
 
-		assertNotNull("Missing customer", c1);
-		assertEquals("Wrong customer name", "Ralph", c1.getFirstName());
-		assertEquals("Wrong customer surname", "Fiennes", c1.getLastName());
-		assertEquals("Wrong customer name", "r.fiennes@gmail.com", c1.getEmail());
-		assertEquals("Wrong customer name", "333413493", c1.getPhone());
+		assertNotNull(c1, "Missing customer");
+		assertEquals("Ralph", c1.getFirstName(), "Wrong customer name");
+		assertEquals("Fiennes", c1.getLastName(), "Wrong customer surname");
+		assertEquals("r.fiennes@gmail.com", c1.getEmail(), "Wrong customer name");
+		assertEquals("333413493", c1.getPhone(), "Wrong customer name");
 
 		takeaway.registerCustomer("Ian", "McKellen", "i.mckellen@gmail.com", "124882578");
 		takeaway.registerCustomer("Maggie", "Smith", "m.smith@gmail.com", "3647851225");
 
 		Collection<Customer> customers = takeaway.customers();
 
-		assertNotNull("Missing customers", customers);
-		assertEquals("Wrong number of customers", 3, customers.size());
-		assertTrue("Maggie is not in the list", customers.contains(c1));
+		assertNotNull(customers, "Missing customers");
+		assertEquals(3, customers.size(), "Wrong number of customers");
+		assertTrue(customers.contains(c1), "Maggie is not in the list");
 	}
 
 	@Test
-	public void testR7() {
+	void testR7() {
+		assumeRequirementAtLeast(7);
+
 		Customer u1 = takeaway.registerCustomer("Ralph", "Fiennes", "r.fiennes@gmail.com", "333413493");
 		Customer u2 = takeaway.registerCustomer("Ian", "McKellen", "i.mckellen@gmail.com", "124882578");
 
@@ -158,20 +160,22 @@ public class TestExampleExt {
 		r1.addMenu(menu6);
 
 		Order o1 = takeaway.createOrder(u1, "Napoli", "19:30");// r1
-		assertNotNull("Missing order", o1);
+		assertNotNull(o1, "Missing order");
 
 		o1.addMenus("M6", 1).addMenus("M1", 2);
-		assertEquals("Wrong menu contents", "Napoli, Ralph Fiennes : (19:30):\n\tM1->2\n\tM6->1", o1.toString().trim());
-		assertEquals("Default payment method should be CASH", PaymentMethod.CASH, o1.getPaymentMethod());
-		assertEquals("Default status for order should be ORDERED", OrderStatus.ORDERED, o1.getStatus());
+		assertEquals("Napoli, Ralph Fiennes : (19:30):\n\tM1->2\n\tM6->1", o1.toString().trim(), "Wrong menu contents");
+		assertEquals(PaymentMethod.CASH, o1.getPaymentMethod(), "Default payment method should be CASH");
+		assertEquals(OrderStatus.ORDERED, o1.getStatus(), "Default status for order should be ORDERED");
 
 		Order o2 = takeaway.createOrder(u2, "Napoli", "17:55");// r1
 		o2.addMenus("M6", 2).addMenus("M2", 2);
-		assertEquals("Wrong menu contents", "Napoli, Ian McKellen : (19:00):\n\tM2->2\n\tM6->2", o2.toString().trim());
+		assertEquals("Napoli, Ian McKellen : (19:00):\n\tM2->2\n\tM6->2", o2.toString().trim(), "Wrong menu contents");
 	}
 
 	@Test
-	public void testR8() {
+	void testR8() {
+        assumeRequirementAtLeast(8);
+
 		Customer u1 = takeaway.registerCustomer("Ralph", "Fiennes", "r.fiennes@gmail.com", "333413493");
 		Customer u2 = takeaway.registerCustomer("Ian", "McKellen", "i.mckellen@gmail.com", "124882578");
 		Customer u3 = takeaway.registerCustomer("Maggie", "Smith", "m.smith@gmail.com", "3647851225");
@@ -233,21 +237,20 @@ public class TestExampleExt {
 		o4.setStatus(OrderStatus.READY);
 		o5.setStatus(OrderStatus.DELIVERED);
 
-		assertEquals("Napoli, Judi Dench : (19:00):\n\tM6->1\n"+
-					 "Napoli, Ralph Fiennes : (19:00):\n\tM1->2\n\tM6->1",
+		assertEquals("""
+                        Napoli, Judi Dench : (19:00):
+                        \tM6->1
+                        Napoli, Ralph Fiennes : (19:00):
+                        \tM1->2
+                        \tM6->1""",
 					 r1.ordersWithStatus(OrderStatus.DELIVERED).trim());
 		
 		Collection<Restaurant> open = takeaway.openRestaurants("05:50");
 		assertNotNull(open);
-		assertTrue("There should be no restaurant open at 5:50", open.isEmpty());
+		assertTrue(open.isEmpty(), "There should be no restaurant open at 5:50");
 
 		open = takeaway.openRestaurants("11:31");
-		assertEquals("Wrong number of open restaurants at 11:31", 3, open.size());
-		assertTrue("Missing Napoli", open.contains(r1));
+		assertEquals(3, open.size(), "Wrong number of open restaurants at 11:31");
+		assertTrue(open.contains(r1), "Missing Napoli");
 	}
-	
-	private static <T> T failNull(String msg, T x){
-        assertNotNull(msg, x);
-        return x;
-    }
 }

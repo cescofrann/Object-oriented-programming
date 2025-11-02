@@ -10,13 +10,6 @@ import java.util.*;
 public class Takeaway {
 
 	/**
-	 * Constructor
-	 * @param food the reference {@link Food} object with materials and products info.
-	 */
-	public Takeaway(Food food){
-	}
-
-	/**
 	 * Creates a new restaurant with a given name
 	 *
 	 * @param restaurantName name of the restaurant
