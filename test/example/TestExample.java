@@ -3,21 +3,19 @@ package example;
 import java.util.Collection;
 import java.util.List;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import social.*;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class TestExample {
+class TestExample {
   private static final String MARIO99 = "Mario99";
 
-  @BeforeClass
-  public static void populateDb() throws PersonExistsException, NoSuchCodeException, GroupExistsException {
+  @BeforeAll
+  static void populateDb() throws PersonExistsException, NoSuchCodeException, GroupExistsException {
     JPAUtil.setTestMode();
     Social f = new Social();
 
@@ -47,61 +45,61 @@ public class TestExample {
     f.addPersonToGroup("Sally", "acolyte");
   }
 
-  @AfterClass
-  public static void tearDownAfterAllTests() {
+  @AfterAll
+  static void tearDownAfterAllTests() {
     JPAUtil.close();
   }
 
   @Test
-  public void testR1() throws NoSuchCodeException {
+  void testR1() throws NoSuchCodeException {
     Social f = new Social();
 
     String s = f.getPerson(MARIO99); // "Mario99 Mario Rossi"
 
-    assertNotNull("Missing person", s);
+    assertNotNull(s, "Missing person");
     assertTrue(s.contains(MARIO99));
     assertTrue(s.contains("Rossi"));
   }
 
   @Test
-  public void testR2() throws NoSuchCodeException {
+  void testR2() throws NoSuchCodeException {
     Social f = new Social();
     Collection<String> friends = f.listOfFriends(MARIO99); // "Elena66" "BigLupo"
 
-    assertNotNull("Missing list of friends", friends);
+    assertNotNull(friends, "Missing list of friends");
     assertTrue(friends.contains("Elena66"));
     assertTrue(friends.contains("BigLupo"));
   }
 
   @Test
-  public void testR3() {
+  void testR3() {
     Social f = new Social();
     Collection<String> s = f.listOfPeopleInGroup("poli");
 
-    assertNotNull("Missing list of people in group", s);
+    assertNotNull(s, "Missing list of people in group");
     assertTrue(s.contains(MARIO99));
     assertTrue(s.contains("FFA"));
   }
 
   @Test
-  public void testR4() {
+  void testR4() {
     Social f = new Social();
  
     String id = f.personInLargestNumberOfGroups();
-    assertEquals("Wrong person with most groups", MARIO99, id);
+    assertEquals(MARIO99, id, "Wrong person with most groups");
   }
 
   @Test
-  public void testR5() throws InterruptedException {
+  void testR5() throws InterruptedException {
     Social f = new Social();
     long t0 = System.currentTimeMillis();
     Thread.sleep(5);
     String text = "Hello world!";
     String pid = f.post(MARIO99, text);
 
-    assertNotNull("Missing post id", pid);
+    assertNotNull(pid, "Missing post id");
 
-    assertEquals(f.getPostContent(pid), text);
+    assertEquals(text, f.getPostContent(pid));
     long t = f.getTimestamp(pid);
     assertTrue(t > t0);
 

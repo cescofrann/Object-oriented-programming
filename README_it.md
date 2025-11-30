@@ -53,9 +53,7 @@ Se la persona non ha amici viene restituita una collezione vuota.
 
 ## R3 - Gruppi
 
-È possibile registrare un gruppo tramite il metodo `addGroup()`. 
-Il nome del gruppo deve consistere in una sola parola e deve essere unico. 
-Viene lanciata una `GroupExistsException` se il il nome del gruppo esiste già.
+È possibile registrare un gruppo tramite il metodo `addGroup()`. Il nome del gruppo deve essere unico. Viene lanciata una `GroupExistsException` se il il nome del gruppo esiste già.
 
 Il metodo `updateGroupName()` permete di modificare il nome di un gruppo esistente. 
 Riceve come parametro il nome attuale del gruppo e il nuovo nome desiderato. 
@@ -73,8 +71,7 @@ e il nome del gruppo. Viene lanciata una `NoSuchCodeException` se il
 codice della persona o il nome del gruppo non esiste.
 
 Quindi il metodo `listOfPeopleInGroup()` restituisce la collezione dei
-codici delle persone iscritte al gruppo dato. Restituisce `null` se il
-nome del gruppo non esiste.
+codici delle persone iscritte al gruppo dato. Restituisce una collezione vuota se il gruppo non esiste.
 
 ## R4 - Statistiche
 
@@ -97,6 +94,6 @@ Dato l'id del post è possibile ottenere:
 
 Il timestamp del post è l'ora corrente del sistema al momento della creazione del post (recuperato tramite `System.currentTimeMillis()`).
 
-La lista paginata di tutti i post di _un dato utente_ può essere recuperata utilizzando il metodo `getPaginatedUserPosts()` che accetta l'id dell'utente, il numero della pagina (1 è la prima) e la lunghezza della pagina. Il metodo restituisce gli id dei post ordinati per timestamp decrescente. La lista è divisa in pagine, ciascuna contenente un numero di post specificato dalla lunghezza della pagina. Ad esempio, se la lunghezza della pagina è 5 e la pagina è 2, vengono restituiti i post con posizione da 6 a 10. I post sono ordinati per timestamp decrescente, cioè i più recenti per primi.
+La lista paginata di tutti i post di _un dato utente_, esclusi i post dell'utente stesso, può essere recuperata utilizzando il metodo `getPaginatedUserPosts()` che accetta l'id dell'utente, il numero della pagina (1 è la prima) e la lunghezza della pagina. Il metodo restituisce gli id dei post ordinati per timestamp decrescente. La lista è divisa in pagine, ciascuna contenente un numero di post specificato dalla lunghezza della pagina. Ad esempio, se la lunghezza della pagina è 5 e la pagina è 2, vengono restituiti i post con posizione da 6 a 10. I post sono ordinati per timestamp decrescente, cioè i più recenti per primi.
 
-La lista paginata di tutti i post degli _amici di un dato utente_ può essere recuperata utilizzando il metodo `getPaginatedFriendPosts()` che accetta l'id dell'utente, il numero della pagina (1 è la prima) e la lunghezza della pagina. Il metodo funziona come il precedente ma restituisce il nome dell'autore e l'id del post separati da `":"`, es. `"elon:123wtf"`.
+La lista paginata di tutti i post degli _amici di un dato utente_ può essere recuperata utilizzando il metodo `getPaginatedFriendPosts()` che accetta l'id dell'utente, il numero della pagina (1 è la prima) e la lunghezza della pagina. Il metodo funziona come il precedente ma restituisce il codice dell'autore e l'id del post separati da `":"`, es. `"elon:123wtf"`.

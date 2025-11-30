@@ -5,8 +5,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
 
 /**
  * This class represent a generic repository, and can be used 
@@ -28,12 +26,12 @@ import jakarta.persistence.EntityTransaction;
  * <ul>
  *      <li> {@link #save(E)} to Create the record in the db corresponding to a given object
  *      <li> {@link #findById(I)} or {@link #findAll()} to Retrieve the info
- *      <li> {@link #update(E)} to Update thd db to reflect the object changes
+ *      <li> {@link #update(E)} to Update the db to reflect the object changes
  *      <li> {@link #delete(E)} to Delete the object
  * </ul>
  * <li> add additional methods in the specific repo class if you need to execute ad-hoc queries
  * </ul>
- * This class uses the {@link JPAUtil} class to create the {@link jakarta.persistence.EntityManager}
+ * This class uses the {@link JPAUtil} class to create and manage the {@link jakarta.persistence.EntityManager}
  */
 public class GenericRepository<E, I> {
 
@@ -67,10 +65,9 @@ public class GenericRepository<E, I> {
    * @return the optional object or an empty optional if not found
    */
   public Optional<E> findById(I id) {
-    EntityManager em = JPAUtil.getEntityManager();
-    E entity = em.find(entityClass, id);
-    em.close();
-    return Optional.ofNullable(entity);
+    return JPAUtil.withEntityManager(
+      em -> Optional.ofNullable(em.find(entityClass, id))
+    );
   }
 
   /**
@@ -79,11 +76,10 @@ public class GenericRepository<E, I> {
    * @return a list with all the entity instances
    */
   public List<E> findAll() {
-    EntityManager em = JPAUtil.getEntityManager();
-    List<E> result = em.createQuery("SELECT e FROM " + entityName + " e", entityClass)
-        .getResultList();
-    em.close();
-    return result;
+    return JPAUtil.withEntityManager(
+      em -> em.createQuery("SELECT e FROM " + entityName + " e", entityClass)
+              .getResultList()
+    );
   }
 
 
@@ -96,19 +92,7 @@ public class GenericRepository<E, I> {
    * @param entity the entity to be persisted
    */
   public void save(E entity) {
-    EntityManager em = JPAUtil.getEntityManager();
-    EntityTransaction tx = em.getTransaction();
-    try {
-      tx.begin();
-      em.persist(entity);
-      tx.commit();
-    } catch (RuntimeException ex) {
-      if (tx.isActive())
-        tx.rollback();
-      throw ex;
-    } finally {
-      em.close();
-    }
+    JPAUtil.transaction(em -> em.persist(entity));
   }
 
   /**
@@ -121,19 +105,7 @@ public class GenericRepository<E, I> {
    * @param entity the object to be updated
    */
   public void update(E entity) {
-    EntityManager em = JPAUtil.getEntityManager();
-    EntityTransaction tx = em.getTransaction();
-    try {
-      tx.begin();
-      em.merge(entity);
-      tx.commit();
-    } catch (RuntimeException ex) {
-      if (tx.isActive())
-        tx.rollback();
-      throw ex;
-    } finally {
-      em.close();
-    }
+    JPAUtil.transaction(em -> em.merge(entity));
   }
 
   /**
@@ -142,18 +114,6 @@ public class GenericRepository<E, I> {
    * @param entity the object to be deleted
    */
   public void delete(E entity) {
-    EntityManager em = JPAUtil.getEntityManager();
-    EntityTransaction tx = em.getTransaction();
-    try {
-      tx.begin();
-      em.remove(em.contains(entity) ? entity : em.merge(entity));
-      tx.commit();
-    } catch (RuntimeException ex) {
-      if (tx.isActive())
-        tx.rollback();
-      throw ex;
-    } finally {
-      em.close();
-    }
+    JPAUtil.transaction(em -> em.remove(em.contains(entity) ? entity : em.merge(entity)));
   }
 }
