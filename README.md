@@ -51,8 +51,7 @@ person has no friends, an empty collection is returned.
 
 ## R3 - Groups
 
-It is possible to register a new group using method `addGroup()`. The name
-of the group should be a single word and must be unique. A `GroupExistsException` is thrown if the group name already exists.
+It is possible to register a new group using method `addGroup()`. The name of the group must be unique. A `GroupExistsException` is thrown if the group name already exists.
 
 The `updateGroupName()` method allows modifying the name of an existing group. It takes as parameters the current name of the group and the new desired name. A `GroupExistsException` is thrown if the new group name already exists, and a `NoSuchCodeException` is thrown if the current group name does not exist.
 
@@ -68,7 +67,7 @@ group. In case the code of the person, or the name of the group are
 not found a `NoSuchCodeException` is thrown.
 
 Method `listOfPeopleInGroup()` returns a collection of codes of people
-subscribed to a given group. It returns null if the group does not exist.
+subscribed to a given group. It returns and empty collection if the group does not exist.
 
 ## R4 - Statistics
 
@@ -97,7 +96,7 @@ Given a post id it is possible to get:
 The timestamp of the post is the current system time at the momento of the post
 creation (retrieved through `System.currentTimeMillis()`).
 
-The paginated list of all posts of _a given user_ can be retrieved using the method
+The paginated list of all posts of _a given user_, excluding the user's own posts, can be retrieved using the method
 `getPaginatedUserPosts()` that accepts the user id, the page number (1 is the first)
 and the page length. The method returns the ids of the posts sorted by
 descending timestamp. The list is split into pages, each containing a
@@ -108,4 +107,4 @@ Post are sorted by descenging timestamp, i.e., most recent first.
 The paginated list of all posts of _the friends of a given user_ be retrieved using the method
 `getPaginatedFriendPosts()` that accepts the user id, the page number (1 is the first)
 and the page length. The method works like the previous one but it returns in the list both
-the author name and the post id, separated by `":"`.
+the author code and the post id, separated by `":"`.
