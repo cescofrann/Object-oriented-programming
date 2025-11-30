@@ -7,19 +7,20 @@ import java.util.Optional;
 import jakarta.persistence.Entity;
 
 /**
- * This class represent a generic repository, and can be used 
+ * This class represents a generic repository, and can be used
  * to implement the ORM repository pattern.
- * <br>
- * This class allows performing the CRUD (Create Retrieve Update and Delete)
+ * <p>
+ * It allows performing the CRUD (Create Retrieve Update and Delete)
  * operations for a specific entity through the JPA API.
  * <p>
  * The recommended use involves:
  * <ul>
  * <li> define a new class that extends this one with the 
- *      appropriate type parameters: {@code E r}is the entity class
- *      and I is the id type, e.g.
+ *      appropriate type parameters: {@code E r} is the entity class
+ *      and {@code I} is the id type, e.g.
  * 
  *      <pre>class PersonRepo extends GenericRepository<Person,String> { ... }</pre>
+ *
  * <li> define an attribute of the newly created repo type to represent the 
  *      collection of objects and to perform all operations
  * <li> use the provided methods to perform the CRUD operations:
@@ -29,7 +30,7 @@ import jakarta.persistence.Entity;
  *      <li> {@link #update(E)} to Update the db to reflect the object changes
  *      <li> {@link #delete(E)} to Delete the object
  * </ul>
- * <li> add additional methods in the specific repo class if you need to execute ad-hoc queries
+ * <li> add additional methods in the specific repo class if you need to execute ad hoc queries
  * </ul>
  * This class uses the {@link JPAUtil} class to create and manage the {@link jakarta.persistence.EntityManager}
  */
@@ -40,7 +41,7 @@ public class GenericRepository<E, I> {
 
   /**
    * The constructor that should be invoked by derived classes
-   * require the class of the entity to perform all operations
+   * requires the class of the entity to perform all operations
    * 
    * @param entityClass the class of the entity
    */
@@ -84,9 +85,9 @@ public class GenericRepository<E, I> {
 
 
   /**
-   * Create a new row in the db corresponding to the given object.
+   * Create a new row in the entity table corresponding to the given object.
    * <p>
-   * Usually an object is created a POJO (Plain Old Java Object) and then
+   * Usually an object is created as a POJO (Plain Old Java Object), and then
    * it must be explicitly persisted.
    * 
    * @param entity the entity to be persisted

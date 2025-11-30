@@ -19,7 +19,7 @@ You can register a new account using the method `addPerson()` which receives
 as parameters a unique code, name and surname.
 
 The method throws the exception `PersonExistsException` if the code
-passed is already associated to a subscription.
+passed is already associated with a subscription.
 
 The method `getPerson()` returns a string containing code, name and
 surname of the person, in order, separated by blanks. If the code,
@@ -36,7 +36,7 @@ exception `NoSuchCodeException`.
 ## R2 - Friends
 
 Any person, registered in the social, should have the possibility to add
-friends. Friendship is bidirectional: if person A is friend of a person
+friends. Friendship is bidirectional: if person A is a friend of a person
 B, that means that person B is a friend of person A.
 
 Friendship is created using method `addFriendship()` that receives as arguments the
@@ -57,7 +57,7 @@ The `updateGroupName()` method allows modifying the name of an existing group. I
 
 The `deleteGroup()` method allows deleting an existing group. It takes the name of the group as a parameter. A `NoSuchCodeException` is thrown if the group name does not exist.
 
-The method `listOfGroups()` returns the list of names of all
+The method `listOfGroups()` returns the name list names of all
 registered groups. If there are no groups in the list, the method should
 return an empty collection.
 
@@ -66,13 +66,13 @@ that receives as arguments the code of the person and the name of the
 group. In case the code of the person, or the name of the group are
 not found a `NoSuchCodeException` is thrown.
 
-Method `listOfPeopleInGroup()` returns a collection of codes of people
+Method `listOfPeopleInGroup()` returns the collection codes for the people
 subscribed to a given group. It returns and empty collection if the group does not exist.
 
 ## R4 - Statistics
 
 Method `personWithLargestNumberOfFriends()` returns the code of a person
-that has the largest amount of friends (first level). Do not consider the
+that has the largest number of friends (first level). Do not consider the
 case of ties.
 
 Method `largestGroup()` returns the name of the group with the largest number
@@ -93,18 +93,18 @@ Given a post id it is possible to get:
 - the timestamp with `getTimestamp()`,
 - the text content with `getPostContent()`.
 
-The timestamp of the post is the current system time at the momento of the post
+The timestamp of the post is the current system time at the moment of the post's
 creation (retrieved through `System.currentTimeMillis()`).
 
-The paginated list of all posts of _a given user_, excluding the user's own posts, can be retrieved using the method
+The paginated list of all posts from _a given user_, excluding the user's own posts, can be retrieved using the method
 `getPaginatedUserPosts()` that accepts the user id, the page number (1 is the first)
 and the page length. The method returns the ids of the posts sorted by
 descending timestamp. The list is split into pages, each containing a
 number of posts specified by the page length.
-E.g. if page length is 5 and page is 2, then posts with position 6 to 10 are returned.
-Post are sorted by descenging timestamp, i.e., most recent first.
+E.g., if page length is 5 and page is 2, then posts with position 6 to 10 are returned.
+Post are sorted by descending timestamp, i.e., the most recent first.
 
-The paginated list of all posts of _the friends of a given user_ be retrieved using the method
+The paginated list of all posts from _the friends of a given user_ be retrieved using the method
 `getPaginatedFriendPosts()` that accepts the user id, the page number (1 is the first)
-and the page length. The method works like the previous one but it returns in the list both
+and the page length. The method works like the previous one, but it returns in the list both
 the author code and the post id, separated by `":"`.

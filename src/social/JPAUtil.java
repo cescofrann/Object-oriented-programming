@@ -23,8 +23,8 @@ public class JPAUtil {
   private static EntityManagerFactory emf;
   private static String currentPUName = JPAUtil.PU_NAME;
 
-  private static ThreadLocal<Boolean> inTransaction = ThreadLocal.withInitial(()->false);
-  private static ThreadLocal<EntityManager> currentManager = ThreadLocal.withInitial(()->null);
+  private static final ThreadLocal<Boolean> inTransaction = ThreadLocal.withInitial(()->false);
+  private static final ThreadLocal<EntityManager> currentManager = ThreadLocal.withInitial(()->null);
 
   private JPAUtil(){ /* Cannot instantiate! */}
 
@@ -43,7 +43,7 @@ public class JPAUtil {
       org.h2.tools.Server.createWebServer("-web","-webDaemon");
       IO.println("H2 console monitor available at http://localhost:8082");
     } catch (SQLException e) {
-      e.printStackTrace();
+        IO.println("Could not start H2 monitor: " + e.getMessage());
     }
     currentPUName = JPAUtil.TEST_PU_NAME;
   }
@@ -66,19 +66,19 @@ public class JPAUtil {
 
   public static void closeEntityManager(){
     EntityManager currentEm = currentManager.get();
-    if(currentEm!=null && currentEm.isOpen() && !inTransaction.get().booleanValue()){
+    if(currentEm!=null && currentEm.isOpen() && !inTransaction.get()){
       currentEm.close();
       currentManager.remove();
     }
   }
 
   /**
-   * Peforms an action potentially returning a value with the provided {@link EntityManager}.
+   * Performs an action potentially returning a value with the provided {@link EntityManager}.
    * This method is intended to be used by the repositories to perform their activities.
    * <p>
    * Unless in a transaction or in a context closes the entity manager at the end.
    * 
-   * @param <T> the result type, if any otherwise it is assumed to be {@link Void}
+   * @param <T> the result type if any, otherwise it is assumed to be {@link Void}
    * @param action  the action to be performed with the provided entity manager
    * @return the result of the action
    */
@@ -93,8 +93,8 @@ public class JPAUtil {
 
   /**
    * Represents an operation that consumes a value and can possibly throw an exception.
-   * 
-   * <p>This is a functional interface whose functional method is {@link #accept()}.
+   *
+   * <p>This is a functional interface whose functional method is {@link #accept}.
    * 
    * @param <T> the type of results supplied by this supplier
    * @param <X> the type of possible exception thrown by this supplier
@@ -113,9 +113,9 @@ public class JPAUtil {
   public static <X extends Exception> void transaction(ThrowingConsumer<EntityManager,X> action) throws X {
     EntityManager em = getEntityManager();
     EntityTransaction tx = em.getTransaction();
-    if(!inTransaction.get().booleanValue()){
+    if(!inTransaction.get()){
       inTransaction.set(true);
-      try {
+      try(em){
           tx.begin();
           action.accept(em);
           tx.commit();
@@ -125,7 +125,6 @@ public class JPAUtil {
         throw ex;
       } finally {
         inTransaction.remove();
-        em.close();
       }
     }else{
       action.accept(em);
@@ -135,10 +134,9 @@ public class JPAUtil {
   /**
    * Represents an operation that does not return a result and can possibly throw an exception.
    * 
-   * <p>This is a functional interface whose functional method is {@link #run()}.
+   * <p>This is a functional interface whose functional method is {@link #run}.
    * 
-   * @param <T> the type of results supplied by this supplier
-   * @param <X> the type of possible exception thrown by this supplier
+   * @param <X> the type of possible exception thrown by this runnable
    */
   @FunctionalInterface
   public interface ThrowingRunnable<X extends Exception> {
@@ -149,7 +147,7 @@ public class JPAUtil {
    * Allows executing a series of operations all within a single transaction,
    * with a unique entity manager.
    * <p>
-   * The entity manager  begins before performing the {@code action} and it is
+   * The entity manager begins before performing the {@code action} and it is
    * committed when it is completed.
    * <p>
    * This method is intended to be used by the business logic to carry
@@ -161,7 +159,7 @@ public class JPAUtil {
    * @throws E it is re-thrown from the action, if any
    */
   public static <E extends Exception> void executeInTransaction(ThrowingRunnable<E> action) throws E {
-    if(inTransaction.get().booleanValue()){
+    if(inTransaction.get()){
       throw new IllegalStateException("Nested call to executeInTransaction");
     }
     inTransaction.set(true);
@@ -210,13 +208,12 @@ public class JPAUtil {
 
   public static <T, E extends Exception> T executeInContext(ThrowingSupplier<T,E> action) throws E {
     EntityManager em = getEntityManager();
-    if(!inTransaction.get().booleanValue()){
+    if(!inTransaction.get()){
       inTransaction.set(true);
-      try {
+      try(em) {
           return action.get();
       } finally {
         inTransaction.remove();
-        em.close();
       }
     }else{
       return action.get();

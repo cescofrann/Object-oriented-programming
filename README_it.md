@@ -1,6 +1,6 @@
 # Social Network
 
-(la versione Inglese è disponiblie nel file [`README.md`](README.md)).
+(la versione Inglese è disponibile nel file [`README.md`](README.md)).
 
 Sviluppare un'applicazione per supportare un social network. Tutte le
 classi si devono trovare nel package `social`.
@@ -29,7 +29,7 @@ un'eccezione di `NoSuchCodeException`.
 **💡 Suggerimento**:
 
 - usare la classe `Person` (già fornita) per rappresentare le persone
-- usare il patterm *repository* (già fornito)
+- usare il pattern *repository* (già fornito)
     - una classe `PersonRepository` che fornisce le operazioni ORM base
     - un oggetto `personRepository` dentro classe facade che incapsula la collezione if oggetti persona
 
@@ -53,13 +53,13 @@ Se la persona non ha amici viene restituita una collezione vuota.
 
 ## R3 - Gruppi
 
-È possibile registrare un gruppo tramite il metodo `addGroup()`. Il nome del gruppo deve essere unico. Viene lanciata una `GroupExistsException` se il il nome del gruppo esiste già.
+È possibile registrare un gruppo tramite il metodo `addGroup()`. Il nome del gruppo deve essere unico. Viene lanciata una `GroupExistsException` se il nome del gruppo esiste già.
 
-Il metodo `updateGroupName()` permete di modificare il nome di un gruppo esistente. 
+Il metodo `updateGroupName()` permette di modificare il nome di un gruppo esistente. 
 Riceve come parametro il nome attuale del gruppo e il nuovo nome desiderato. 
 Viene lanciata una `GroupExistsException` se il nuovo nome del gruppo esiste già, viene lanciata una `NoSuchCodeException` se il nome attuale del gruppo non esiste.
 
-Il metodo `deleteGroup()` permete di cancellare un gruppo esistente. 
+Il metodo `deleteGroup()` permette di cancellare un gruppo esistente. 
 Riceve come parametro il nome del gruppo. 
 Viene lanciata una `NoSuchCodeException` se il nome del gruppo non esiste.
 
