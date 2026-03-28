@@ -1,5 +1,4 @@
-import it.polito.oop.auto.Car;
-
+package it.polito.auto;
 public class App {
     public static void main(String[] args) throws Exception {
         // it.polito.oop.auto.Car auto1 = new it.polito.oop.auto.Car();                

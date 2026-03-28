@@ -1,4 +1,4 @@
-package it.polito.oop.auto;
+package it.polito.auto;
 public class Car {
     private int annoImmatricolazione;
     private String targa;
