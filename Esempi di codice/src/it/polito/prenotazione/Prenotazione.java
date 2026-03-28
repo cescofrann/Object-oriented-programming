@@ -62,4 +62,35 @@ public class Prenotazione {
         }
         return totale;
     }
+
+    public void prenotaIncontro(String aula, int oraInizio, int minInizio, int oraFine, int minFine) {
+        Evento e = new Incontro(oraInizio, minInizio, oraFine, minFine);
+        for (Aula a : aule) {
+            if(a.getNome().equals(aula)){
+                a.addEvento(e);
+                break;
+            }
+        }
+    }
+
+    public void prenotaSeminario(String aula, int oraInizio, int minInizio, int oraFine, int minFine, String titolo) {
+        Evento e = new Seminario(oraInizio, minInizio, oraFine, minFine, titolo); // questa tecnica è detta "poliformismo" e permette di assegnare un oggetto di tipo seminario a un riferimento ad evento perché il seminario è figlio di evento 
+        for (Aula a : aule) {
+            if(a.getNome().equals(aula)){
+                a.addEvento(e);
+                break;
+            }
+        }
+    }
+
+    public String[] elencaPrenotazioni(String aula) {
+        String [] elencoEventi = null;
+        for(int i = 0; i < numeroAule; i++){
+            if(aule[i].getNome().equals(aula)){
+                elencoEventi = aule[i].getEventiPrenotati();
+                break;
+            }
+        }
+        return elencoEventi;
+    }
 }

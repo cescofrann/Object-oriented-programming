@@ -53,4 +53,31 @@ public class TestAppPrenotazione {
         int numeroTotale = p.numeroPosti();
         assertEquals(298, numeroTotale);
     }
+
+    @Test
+    public void testPrenotaIncontri(){
+        p.registraAula("Aula 14", 178);
+        p.registraAula("Aula 8", 120);
+
+        p.prenotaIncontro("Aula 14", 11,00,12,30);
+
+        String elencoPrenotazioni [] = p.elencaPrenotazioni("Aula 14");
+        assertNotNull(elencoPrenotazioni);
+        assertEquals(1, elencoPrenotazioni.length);
+        // assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
+    }
+
+    @Test
+    public void testPrenotaSeminario(){
+        p.registraAula("Aula 14", 178);
+        p.registraAula("Aula 8", 120);
+
+        p.prenotaSeminario("Aula 14", 11,00,12,30, "Titolo del seminario");
+
+        String elencoPrenotazioni [] = p.elencaPrenotazioni("Aula 14");
+        assertNotNull(elencoPrenotazioni);
+        assertEquals(1, elencoPrenotazioni.length);
+        assertTrue(elencoPrenotazioni[0].contains("Titolo"));
+        // assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
+    }
 }
