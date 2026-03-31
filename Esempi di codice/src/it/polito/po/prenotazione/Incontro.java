@@ -1,4 +1,4 @@
-package it.polito.prenotazione;
+package it.polito.po.prenotazione;
 
 public class Incontro extends Evento{
     
@@ -6,5 +6,10 @@ public class Incontro extends Evento{
         super(oraInizio, minInizio, oraFine, minFine); // il metodo super all'interno di un costruttore richiama il costruttore del padre (superclasse). Costruisce la parte di "incontoro" che dipende da "Evento"
 
         // inizzializzazioni specifiche di incontro
+    }
+
+    @Override
+    public String tipoEvento() {
+        return "Incontro";    
     }
 }

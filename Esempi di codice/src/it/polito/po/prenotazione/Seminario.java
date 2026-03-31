@@ -1,4 +1,4 @@
-package it.polito.prenotazione;
+package it.polito.po.prenotazione;
 
 public class Seminario extends Evento{
     private String titolo;
@@ -14,5 +14,10 @@ public class Seminario extends Evento{
     @Override
     public String toString(){
         return super.toString() + " " + titolo; // super. permette di utilizzare i metodi pubblici della classe padre 
+    }
+
+    @Override
+    public String tipoEvento(){
+        return "Seminario";
     }
 }

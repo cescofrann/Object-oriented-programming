@@ -1,4 +1,4 @@
-package it.polito.test;
+package it.polito.po.test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-import it.polito.prenotazione.Prenotazione;
+import it.polito.po.prenotazione.Prenotazione;
 
 public class TestAppPrenotazione {
     // Parametro di classe così che è accessibile e modificabile da tutti i metodi
@@ -79,5 +79,7 @@ public class TestAppPrenotazione {
         assertEquals(1, elencoPrenotazioni.length);
         assertTrue(elencoPrenotazioni[0].contains("Titolo"));
         assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
+        // Il tipo "Seminario" viene implementato tramite metodo statico 
+        assertTrue(elencoPrenotazioni[0].contains("Seminario")); 
     }
 }

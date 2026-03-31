@@ -1,4 +1,4 @@
-package it.polito.esempi;
+package it.polito.po.esempi;
 
 // classe "immutable"
 public class Voto { // questa classe è del tipo "immutabile" perché dopo che è stata creata non c'è alcun metodo che la modifichi

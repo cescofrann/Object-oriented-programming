@@ -1,4 +1,4 @@
-package it.polito.test;
+package it.polito.po.test;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;

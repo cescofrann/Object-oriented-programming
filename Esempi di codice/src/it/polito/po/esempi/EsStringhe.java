@@ -1,4 +1,4 @@
-package it.polito.esempi;
+package it.polito.po.esempi;
 
 public class EsStringhe {
 

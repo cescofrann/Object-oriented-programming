@@ -1,4 +1,4 @@
-package it.polito.prenotazione;
+package it.polito.po.prenotazione;
 
 public class Aula {
     private String nome;

@@ -1,4 +1,4 @@
-package it.polito.esempi;
+package it.polito.po.esempi;
 public class EsWrapper {
 
     public static void main(String[] args) {

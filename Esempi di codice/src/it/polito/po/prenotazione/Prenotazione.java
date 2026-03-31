@@ -1,4 +1,4 @@
-package it.polito.prenotazione;
+package it.polito.po.prenotazione;
 
 /**
  * Classe per gestire le pronotazioni delle aule
