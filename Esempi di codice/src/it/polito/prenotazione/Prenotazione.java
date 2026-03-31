@@ -68,16 +68,22 @@ public class Prenotazione {
         for (Aula a : aule) {
             if(a.getNome().equals(aula)){
                 a.addEvento(e);
+                e.setAula(a);
                 break;
             }
         }
     }
 
     public void prenotaSeminario(String aula, int oraInizio, int minInizio, int oraFine, int minFine, String titolo) {
-        Evento e = new Seminario(oraInizio, minInizio, oraFine, minFine, titolo); // questa tecnica è detta "poliformismo" e permette di assegnare un oggetto di tipo seminario a un riferimento ad evento perché il seminario è figlio di evento 
+        // Quest'operazione è detta "up cast"
+        Evento e = new Seminario(oraInizio, minInizio, oraFine, minFine, titolo); // questa tecnica sfrutta il "poliformismo" delle classi e permette di assegnare un oggetto di tipo seminario (figlio) a un riferimento ad evento (padre) perché il seminario è figlio di evento 
+        // ogni riferimento ad oggetto vuole un oggetto di quel tipo o un figlio di quel tipo. In questo caso, tramite cast esplicito converto il padre in figlio visto che il figlio non può accettare oggetti di tipo padre
+        // "down cast"
+        // Seminario s = (Seminario) e;
         for (Aula a : aule) {
             if(a.getNome().equals(aula)){
                 a.addEvento(e);
+                e.setAula(a);
                 break;
             }
         }

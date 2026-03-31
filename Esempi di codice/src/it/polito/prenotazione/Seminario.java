@@ -11,6 +11,7 @@ public class Seminario extends Evento{
     }
 
     // questo è un override del metodo nella classe padre per indicare un comportamento specifico
+    @Override
     public String toString(){
         return super.toString() + " " + titolo; // super. permette di utilizzare i metodi pubblici della classe padre 
     }

@@ -64,7 +64,7 @@ public class TestAppPrenotazione {
         String elencoPrenotazioni [] = p.elencaPrenotazioni("Aula 14");
         assertNotNull(elencoPrenotazioni);
         assertEquals(1, elencoPrenotazioni.length);
-        // assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
+        assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
     }
 
     @Test
@@ -78,6 +78,6 @@ public class TestAppPrenotazione {
         assertNotNull(elencoPrenotazioni);
         assertEquals(1, elencoPrenotazioni.length);
         assertTrue(elencoPrenotazioni[0].contains("Titolo"));
-        // assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
+        assertTrue(elencoPrenotazioni[0].contains("Aula 14"));
     }
 }
