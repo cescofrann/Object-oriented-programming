@@ -62,6 +62,15 @@ public class EsObject {
             }
         }
         IO.println(count);
+
+
+        // Object è padre di String 
+        // Ma allora un array di Object è compatibile con un array di stringhe
+        String [] nomi = {"Mario", "Marco"};
+        Object[] o = nomi;
+        // Essendo un array di object posso sovrascriverlo anche con integer però in questo momento è riempito tramite riferimento a stringa e quindi andrà in errore
+        // o[0] = Integer.valueOf(34);
+        
     }
 
     public static boolean appartieneA(Object o, Object [] oggetti){
