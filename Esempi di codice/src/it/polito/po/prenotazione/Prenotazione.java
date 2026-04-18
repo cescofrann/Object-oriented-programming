@@ -1,9 +1,13 @@
 package it.polito.po.prenotazione;
 
+import java.util.Iterator;
+
+import it.polito.po.json.Jsonable;
+
 /**
  * Classe per gestire le pronotazioni delle aule
  */
-public class Prenotazione {
+public class Prenotazione implements Jsonable, Iterable{
 
     private static final int MAX_NUM_AULE = 50;
     private Aula [] aule = new Aula[MAX_NUM_AULE];
@@ -63,7 +67,13 @@ public class Prenotazione {
         return totale;
     }
 
-    public void prenotaIncontro(String aula, int oraInizio, int minInizio, int oraFine, int minFine) {
+    public void prenotaIncontro(String aula, int oraInizio, int minInizio, int oraFine, int minFine) throws PrenotazioneException { // per poter lanciare un eccezione bisogna "permettere" al metodo di farlo tramite "throws". In alternativa bisogna implementare qui il sistema try, catch
+
+        if(oraInizio > oraFine  || (oraInizio == oraFine && minFine<minInizio)){
+            PrenotazioneException eccezione = new PrenotazioneException();
+            throw eccezione;
+        }
+        
         Evento e = new Incontro(oraInizio, minInizio, oraFine, minFine);
         for (Aula a : aule) {
             if(a.getNome().equals(aula)){
@@ -98,5 +108,28 @@ public class Prenotazione {
             }
         }
         return elencoEventi;
+    }
+
+    @Override
+    public String toJson() {
+        return "";
+    }
+
+    @Override
+    public Iterator iterator() { // serve ad iterare dentro prenotazione e non per iterare gualsiasi cosa quindi creo una classe interna ed anonima perché definirne un sarebbe eccessivo
+        return new Iterator (){
+
+            int prossimo = 0;
+            @Override
+            public boolean hasNext() { // essendo una classe innestata posso accedere a tutti gli attributi e metodi della classe principale. In questo caso mi interessa il vettore aule
+                return aule[prossimo] != null && prossimo < aule.length;
+            }
+
+            @Override
+            public Object next() {
+                return aule[prossimo++].getNome(); // Restituisco il nome e non tutto l'oggetto perché tutto l'oggetto sarebbe superfluo
+            }
+
+        };
     }
 }

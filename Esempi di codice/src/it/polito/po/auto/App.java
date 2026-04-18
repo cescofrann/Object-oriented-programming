@@ -5,7 +5,7 @@ public class App {
         
         Car auto1 = new Car();
         Car auto2 = new Car(2021, "BB123ZZ");
-        
+         
         auto1.setTarga("AA111YY");
 
         IO.println(auto1.getTarga() + " "+ auto1.getAnnoImmatricolazione());
