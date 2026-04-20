@@ -51,14 +51,16 @@ public class TestStack {
     @Test
     public void testStackIterator(){
         Stack<String> st = new Stack<String>();
-        Iterator it = st.iterator();
+        Iterator<String> it = st.iterator();
+        final Iterator<String> FINAL_IT = st.iterator();
+        Iterator<String> it_noncambiato = st.iterator();
         assertFalse(it.hasNext());
         
         st.push("uno");
         st.push("due");
         st.push("tre");
         
-        it = st.iterator(); // dobbiamo aggiornare l'iterator perché quando lo abbiamo creato abbiamo inizzializzato top a -1
+        it = st.iterator(); // dobbiamo aggiornare l'iterator perché quando lo abbiamo creato abbiamo inizzializzato top a -1 e inserendo elementi nello stack non viene aggiornato
         assertTrue(it.hasNext());
 
 
@@ -66,6 +68,12 @@ public class TestStack {
         it.next();
         it.next();
 
+        // Con le lambda expression si ha un errore perché assertThrows si aspetta qualcosa che deve comportarsi (o esser definito) come final e quindi non deve cambiare mai. Noi invece sovrascriviamo it, cambiandone il contenuto non ha un comportamento final
+        // assertThrows(NoSuchElementException.class, ()->it.next());
+        assertThrows(NoSuchElementException.class, ()->FINAL_IT.next());  //così funziona
+        assertThrows(NoSuchElementException.class, ()->it_noncambiato.next());
         assertThrows(NoSuchElementException.class, it::next);
+
+        // it_noncambiato = st.iterator(); va in errore perché asserThrows impone a it_noncambiato di comportarsi da final
     }
 }

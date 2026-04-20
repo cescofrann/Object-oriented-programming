@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-public class Stack<E> implements Iterable<E>{ //Type paramiter E: element, il tipo rappresenta gli elementi all'interno di un contenitore (Array in questo caso). T: tipo per utilizzi generici del tipo
+public class Stack<E> implements Iterable<E>{ //Type paramiter E: element, il tipo rappresenta gli elementi all'interno di un contenitore (Array in questo caso). T: type per utilizzi generici
  
     private Object [] elementi;
     private int top =-1;
