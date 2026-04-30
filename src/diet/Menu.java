@@ -1,5 +1,8 @@
 package diet;
 
+import java.util.ArrayList;
+import java.util.Optional;
+
 /**
  * Represents a complete menu.
  * 
@@ -7,6 +10,15 @@ package diet;
  *
  */
 public class Menu implements NutritionalElement {
+	private final String NAME;
+	private Food food;
+
+	private ArrayList<NutritionalElement> lista = new ArrayList<>();
+	private double cal=0, pro=0, fat=0, carbs=0;
+	public Menu(String name, Food food) {
+		this.NAME=name;
+		this.food=food;
+	}
 
 	/**
 	 * Adds a given serving size of a recipe.
@@ -18,9 +30,26 @@ public class Menu implements NutritionalElement {
 	 * @return the same Menu to allow method chaining
 	 */
     public Menu addRecipe(String recipe, double quantity) {
-		return null;
+		NutritionalElement r = food.getRecipe(recipe);
+		lista.add(r);
+		aggiornaValNut(r, Optional.of(quantity));
+		return this;
 	}
 
+	private void aggiornaValNut(NutritionalElement r, Optional<Double> quantity){
+		if(quantity.isPresent()){
+			double q = quantity.get().doubleValue();
+			fat+= r.getFat()*q/100;
+			pro+= r.getProteins()*q/100;
+			cal+= r.getCalories()*q/100;
+			carbs+= r.getCarbs()*q/100;
+		}else{
+			fat+= r.getFat();
+			pro+= r.getProteins();
+			cal+= r.getCalories();
+			carbs+= r.getCarbs();
+		}
+	}
 	/**
 	 * Adds a unit of a packaged product.
 	 * The product is a name of a product defined in the {@code food}
@@ -30,12 +59,15 @@ public class Menu implements NutritionalElement {
 	 * @return the same Menu to allow method chaining
 	 */
     public Menu addProduct(String product) {
-		return null;
+		NutritionalElement p = food.getProduct(product);
+		lista.add(p);
+		aggiornaValNut(p, Optional.empty());
+		return this;
 	}
 
 	@Override
 	public String getName() {
-		return null;
+		return NAME;
 	}
 
 	/**
@@ -43,7 +75,7 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getCalories() {
-		return -1.0;
+		return cal;
 	}
 
 	/**
@@ -51,7 +83,7 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getProteins() {
-		return -1.0;
+		return pro;
 	}
 
 	/**
@@ -59,7 +91,7 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getCarbs() {
-		return -1.0;
+		return carbs;
 	}
 
 	/**
@@ -67,7 +99,7 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getFat() {
-		return -1.0;
+		return fat;
 	}
 
 	/**
