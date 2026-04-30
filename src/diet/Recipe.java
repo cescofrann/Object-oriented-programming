@@ -1,5 +1,7 @@
 package diet;
 
+import java.util.ArrayList;
+
 /**
  * Represents a recipe of the diet.
  * 
@@ -10,7 +12,18 @@ package diet;
  *
  */
 public class Recipe implements NutritionalElement {
-	
+	private final String name;
+	private Food food;
+	private ArrayList<Ingredient> ingredienti = new ArrayList<>();
+
+	private class Ingredient{
+		NutritionalElement material;
+		double quantity;
+		public Ingredient(NutritionalElement material, double quantity) {
+			this.material = material;
+			this.quantity = quantity;
+		}
+	}
 	/**
 	 * Adds the given quantity of an ingredient to the recipe.
 	 * The ingredient is a raw material.
@@ -20,34 +33,52 @@ public class Recipe implements NutritionalElement {
 	 * @return the same Recipe object, it allows method chaining.
 	 */
 	public Recipe addIngredient(String material, double quantity) {
-		return null;
+		Ingredient i = new Ingredient(food.getRawMaterial(material), quantity);
+		ingredienti.add(i);
+		return this;
 	}
 
 	@Override
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	
 	@Override
 	public double getCalories() {
-		return -1.0;
+		double k=0;
+		for (Ingredient i : ingredienti) {
+			k+= i.material.getCalories()*i.quantity/100;
+		}
+		return k;
 	}
 	
 
 	@Override
 	public double getProteins() {
-		return -1.0;
+		double k=0;
+		for (Ingredient i : ingredienti) {
+			k+= i.material.getProteins()*i.quantity/100;
+		}
+		return k;
 	}
 
 	@Override
 	public double getCarbs() {
-		return -1.0;
+		double k=0;
+		for (Ingredient i : ingredienti) {
+			k+= i.material.getCarbs()*i.quantity/100;
+		}
+		return k;
 	}
 
 	@Override
 	public double getFat() {
-		return -1.0;
+		double k=0;
+		for (Ingredient i : ingredienti) {
+			k+= i.material.getFat()*i.quantity/100;
+		}
+		return k;
 	}
 
 	/**
@@ -63,6 +94,11 @@ public class Recipe implements NutritionalElement {
 	@Override
 	public boolean per100g() {
 		return true;
+	}
+
+	public Recipe(String name, Food food) {
+		this.name = name;
+		this.food = food;
 	}
 	
 }
