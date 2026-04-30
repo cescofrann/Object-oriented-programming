@@ -13,6 +13,7 @@ import java.util.Map;
  */
 public class Food {
 	private Map<String, NutritionalElement> rawMaterials = new HashMap<>();
+	private Map<String, NutritionalElement> products = new HashMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -57,6 +58,8 @@ public class Food {
 	 * @param fat fats for a product unit
 	 */
 	public void defineProduct(String name, double calories, double proteins, double carbs, double fat) {
+		NutritionalElement ne = new ProductImpl(name, calories, proteins, carbs, fat);
+		products.put(name, ne);
 	}
 
 	/**
@@ -64,7 +67,9 @@ public class Food {
 	 * @return collection of products though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> products() {
-		return null;
+		ArrayList<NutritionalElement> lista = new ArrayList<>(products.values());
+		lista.sort(Comparator.comparing(NutritionalElement::getName));
+		return lista;
 	}
 
 	/**
@@ -73,7 +78,7 @@ public class Food {
 	 * @return  a product though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getProduct(String name) {
-		return null;
+		return products.get(name);
 	}
 
 	/**
