@@ -16,7 +16,7 @@ public class Recipe implements NutritionalElement {
 	private Food food;
 	private ArrayList<Ingredient> ingredienti = new ArrayList<>(); 
 	
-	private double cal=0, pro=0, fat=0, carbs=0;
+	private double cal=0, pro=0, fat=0, carbs=0, peso=0;
 
 	private class Ingredient{
 		final NutritionalElement material;
@@ -42,6 +42,7 @@ public class Recipe implements NutritionalElement {
 		pro+= materiale.getProteins()*quantity/100;
 		carbs+= materiale.getCarbs()*quantity/100;
 		cal+= materiale.getCalories()*quantity/100;
+		peso+=quantity;
 		return this;
 	}
 
@@ -53,23 +54,23 @@ public class Recipe implements NutritionalElement {
 	
 	@Override
 	public double getCalories() {
-		return cal;
+		return cal *100/peso;
 	}
 	
 
 	@Override
 	public double getProteins() {
-		return pro;
+		return pro*100/peso;
 	}
 
 	@Override
 	public double getCarbs() {
-		return carbs;
+		return carbs*100/peso;
 	}
 
 	@Override
 	public double getFat() {
-		return fat;
+		return fat*100/peso;
 	}
 
 	/**
