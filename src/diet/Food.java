@@ -14,6 +14,7 @@ import java.util.Map;
 public class Food {
 	private Map<String, NutritionalElement> rawMaterials = new HashMap<>();
 	private Map<String, NutritionalElement> products = new HashMap<>();
+	private Map<String, Recipe> ricette = new HashMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -88,7 +89,9 @@ public class Food {
 	 * @return the newly created Recipe object
 	 */
 	public Recipe createRecipe(String name) {
-		return null;
+		Recipe r = new Recipe(name, this);
+		ricette.put(name, r);
+		return r;
 	}
 	
 	/**
@@ -96,7 +99,9 @@ public class Food {
 	 * @return collection of recipes though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> recipes() {
-		return null;
+		ArrayList<NutritionalElement> lista = new ArrayList<>(ricette.values());
+		lista.sort(Comparator.comparing(NutritionalElement::getName));
+		return lista;
 	}
 
 	/**
@@ -105,7 +110,7 @@ public class Food {
 	 * @return  a recipe though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRecipe(String name) {
-		return null;
+		return ricette.get(name);
 	}
 
 	/**
