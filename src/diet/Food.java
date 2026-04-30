@@ -1,6 +1,10 @@
 package diet;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Facade class for the diet management.
@@ -8,6 +12,7 @@ import java.util.Collection;
  *
  */
 public class Food {
+	private Map<String, NutritionalElement> rawMaterials = new HashMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -19,14 +24,18 @@ public class Food {
 	 * @param fat fats per 100g
 	 */
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
+		NutritionalElement ne = new NutrElemImpl(name, calories, proteins, carbs, fat);
+		rawMaterials.put(name, ne);
 	}
 
 	/**
 	 * Retrieves the collection of all defined raw materials
 	 * @return collection of raw materials though the {@link NutritionalElement} interface
 	 */
-	public Collection<NutritionalElement> rawMaterials() {
-		return null;
+	public Collection<NutritionalElement> rawMaterials() {		
+		ArrayList<NutritionalElement> lista = new ArrayList<>(rawMaterials.values());
+		lista.sort(Comparator.comparing(NutritionalElement::getName));
+		return lista;
 	}
 
 	/**
@@ -35,7 +44,7 @@ public class Food {
 	 * @return  a raw material though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRawMaterial(String name) {
-		return null;
+		return rawMaterials.get(name);
 	}
 
 	/**
