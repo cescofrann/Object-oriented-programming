@@ -14,7 +14,9 @@ import java.util.ArrayList;
 public class Recipe implements NutritionalElement {
 	private final String name;
 	private Food food;
-	private ArrayList<Ingredient> ingredienti = new ArrayList<>();
+	private ArrayList<Ingredient> ingredienti = new ArrayList<>(); 
+	
+	private double cal=0, pro=0, fat=0, carbs=0;
 
 	private class Ingredient{
 		NutritionalElement material;
@@ -33,8 +35,13 @@ public class Recipe implements NutritionalElement {
 	 * @return the same Recipe object, it allows method chaining.
 	 */
 	public Recipe addIngredient(String material, double quantity) {
-		Ingredient i = new Ingredient(food.getRawMaterial(material), quantity);
+		NutritionalElement materiale = food.getRawMaterial(material);
+		Ingredient i = new Ingredient(materiale, quantity);
 		ingredienti.add(i);
+		fat+= materiale.getFat()*quantity/100;
+		pro+= materiale.getProteins()*quantity/100;
+		carbs+= materiale.getCarbs()*quantity/100;
+		cal+= materiale.getCalories()*quantity/100;
 		return this;
 	}
 
@@ -46,39 +53,23 @@ public class Recipe implements NutritionalElement {
 	
 	@Override
 	public double getCalories() {
-		double k=0;
-		for (Ingredient i : ingredienti) {
-			k+= i.material.getCalories()*i.quantity/100;
-		}
-		return k;
+		return cal;
 	}
 	
 
 	@Override
 	public double getProteins() {
-		double k=0;
-		for (Ingredient i : ingredienti) {
-			k+= i.material.getProteins()*i.quantity/100;
-		}
-		return k;
+		return pro;
 	}
 
 	@Override
 	public double getCarbs() {
-		double k=0;
-		for (Ingredient i : ingredienti) {
-			k+= i.material.getCarbs()*i.quantity/100;
-		}
-		return k;
+		return carbs;
 	}
 
 	@Override
 	public double getFat() {
-		double k=0;
-		for (Ingredient i : ingredienti) {
-			k+= i.material.getFat()*i.quantity/100;
-		}
-		return k;
+		return fat;
 	}
 
 	/**
