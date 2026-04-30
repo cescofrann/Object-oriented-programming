@@ -19,8 +19,8 @@ public class Recipe implements NutritionalElement {
 	private double cal=0, pro=0, fat=0, carbs=0;
 
 	private class Ingredient{
-		NutritionalElement material;
-		double quantity;
+		final NutritionalElement material;
+		final double quantity;
 		public Ingredient(NutritionalElement material, double quantity) {
 			this.material = material;
 			this.quantity = quantity;
