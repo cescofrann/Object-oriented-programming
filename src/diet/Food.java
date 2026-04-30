@@ -1,10 +1,8 @@
 package diet;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 /**
  * Facade class for the diet management.
@@ -12,9 +10,9 @@ import java.util.Map;
  *
  */
 public class Food {
-	private Map<String, NutritionalElement> rawMaterials = new HashMap<>();
-	private Map<String, NutritionalElement> products = new HashMap<>();
-	private Map<String, Recipe> ricette = new HashMap<>();
+	private SortedMap<String, NutritionalElement> rawMaterials = new TreeMap<>();
+	private SortedMap<String, NutritionalElement> products = new TreeMap<>();
+	private SortedMap<String, NutritionalElement> ricette = new TreeMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -35,9 +33,7 @@ public class Food {
 	 * @return collection of raw materials though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> rawMaterials() {		
-		ArrayList<NutritionalElement> lista = new ArrayList<>(rawMaterials.values());
-		lista.sort(Comparator.comparing(NutritionalElement::getName));
-		return lista;
+		return rawMaterials.values();
 	}
 
 	/**
@@ -68,9 +64,7 @@ public class Food {
 	 * @return collection of products though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> products() {
-		ArrayList<NutritionalElement> lista = new ArrayList<>(products.values());
-		lista.sort(Comparator.comparing(NutritionalElement::getName));
-		return lista;
+		return products.values();
 	}
 
 	/**
@@ -99,9 +93,7 @@ public class Food {
 	 * @return collection of recipes though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> recipes() {
-		ArrayList<NutritionalElement> lista = new ArrayList<>(ricette.values());
-		lista.sort(Comparator.comparing(NutritionalElement::getName));
-		return lista;
+		return ricette.values();
 	}
 
 	/**
@@ -120,6 +112,7 @@ public class Food {
 	 * @return the newly created menu
 	 */
 	public Menu createMenu(String name) {
-		return null;
+		Menu menu = new Menu(name, this);
+		return menu;
 	}
 }
