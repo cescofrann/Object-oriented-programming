@@ -42,7 +42,7 @@ public class Takeaway {
 	 */
 	public Customer registerCustomer(String firstName, String lastName, String email, String phoneNumber) {
 		Customer c = new Customer(firstName, lastName, email, phoneNumber);
-		clienti.put(c.toString(), c);
+		clienti.put(lastName+firstName, c);
 		return c;
 	}
 

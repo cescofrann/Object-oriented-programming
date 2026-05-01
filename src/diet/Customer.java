@@ -29,7 +29,7 @@ public class Customer {
 		return phone;
 	}
 
-	public void setEmail(String email) {
+	public void SetEmail(String email) {
 		this.email = email;
 	}
 
