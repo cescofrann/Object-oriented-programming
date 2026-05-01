@@ -9,6 +9,7 @@ import java.util.*;
  */
 public class Takeaway {
 	private Map<String, Restaurant> restaurants = new HashMap<>();
+	private SortedMap<String, Customer> clienti = new TreeMap<>();
 	/**
 	 * Creates a new restaurant with a given name
 	 *
@@ -40,7 +41,9 @@ public class Takeaway {
 	 * @return the object representing the newly created customer
 	 */
 	public Customer registerCustomer(String firstName, String lastName, String email, String phoneNumber) {
-		return null;
+		Customer c = new Customer(firstName, lastName, email, phoneNumber);
+		clienti.put(c.toString(), c);
+		return c;
 	}
 
 	/**
@@ -49,7 +52,7 @@ public class Takeaway {
 	 * @return sorted collection of customers
 	 */
 	public Collection<Customer> customers(){
-		return null;
+		return clienti.values();
 	}
 
 
