@@ -1,19 +1,26 @@
 package diet;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 import diet.Order.OrderStatus;
 
 /**
  * Represents a restaurant class with given opening times and a set of menus.
  */
 public class Restaurant {
-	
+	private String name;
+	private Map<String, Menu> mapMenu = new HashMap<>();
+
+	private ArrayList<Time[]> orari= new ArrayList<>();
 	/**
 	 * retrieves the name of the restaurant.
 	 *
 	 * @return name of the restaurant
 	 */
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	/**
@@ -26,6 +33,10 @@ public class Restaurant {
 	 * @param hm sequence of opening and closing times
 	 */
 	public void setHours(String ... hm) {
+		for(int i=0; i<hm.length-1;i++){
+			Time vet[] = {new Time(hm[i]), new Time(hm[++i])};
+			orari.add(vet);
+		}
 	}
 
 	/**
@@ -35,6 +46,11 @@ public class Restaurant {
 	 * @return {@code true} is the restaurant is open at that time
 	 */
 	public boolean isOpenAt(String time){
+		Time t = new Time(time);
+		for (Time[] times : orari) {
+			if(t.compareTo(times[0])>=0 && t.compareTo(times[1])<=0)
+				return true;
+		}
 		return false;
 	}
 
@@ -44,6 +60,7 @@ public class Restaurant {
 	 * @param menu	the menu
 	 */
 	public void addMenu(Menu menu) {
+		mapMenu.put(menu.getName(), menu);
 	}
 
 	/**
@@ -53,7 +70,7 @@ public class Restaurant {
 	 * @return menu with the given name
 	 */
 	public Menu getMenu(String name) {
-		return null;
+		return mapMenu.get(name);
 	}
 
 	/**
@@ -65,4 +82,10 @@ public class Restaurant {
 	public String ordersWithStatus(OrderStatus status) {
 		return null;
 	}
+
+	public Restaurant(String name) {
+		this.name = name;
+	}
+
+	
 }

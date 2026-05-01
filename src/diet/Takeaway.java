@@ -8,7 +8,7 @@ import java.util.*;
  * It allows managing restaurants, customers, and orders.
  */
 public class Takeaway {
-
+	private Map<String, Restaurant> restaurants = new HashMap<>();
 	/**
 	 * Creates a new restaurant with a given name
 	 *
@@ -16,7 +16,9 @@ public class Takeaway {
 	 * @return the new restaurant
 	 */
 	public Restaurant addRestaurant(String restaurantName) {
-		return null;
+		Restaurant r = new Restaurant(restaurantName);
+		restaurants.put(restaurantName, r);
+		return r;
 	}
 
 	/**
@@ -25,7 +27,7 @@ public class Takeaway {
 	 * @return collection of restaurant names
 	 */
 	public Collection<String> restaurants() {
-		return null;
+		return restaurants.keySet();
 	}
 
 	/**
