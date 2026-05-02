@@ -1,7 +1,7 @@
 package diet;
 
 
-public class Customer {
+public class Customer implements Comparable<Customer>{
 	private String firstName, lastName, email, phone;
 	
 	
@@ -41,6 +41,12 @@ public class Customer {
 	@Override
 	public String toString() {
 		return firstName + " " + lastName;
+	}
+
+
+	@Override
+	public int compareTo(Customer o) {
+		return this.firstName.compareTo(o.getFirstName());
 	}
 
 	
