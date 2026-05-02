@@ -30,4 +30,11 @@ public class Time implements Comparable<Time>{
         return min;
     }
 
+
+    @Override
+    public String toString() {
+        
+        return String.format("%02d:%02d", ora, min);
+    }
+
 }
