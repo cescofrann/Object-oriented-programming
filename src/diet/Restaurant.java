@@ -54,6 +54,18 @@ public class Restaurant {
 		return false;
 	}
 
+	public Time nextOpen(Time time){
+		int i=0;
+
+		while(orari.get(i)[1].compareTo(time)<0){
+			i++;
+		}
+
+		Time t = i>orari.size()?orari.get(0)[0]:orari.get(i)[0]; 
+		
+		return t;
+	}
+
 	/**
 	 * Adds a menu to the list of menus offered by the restaurant
 	 *

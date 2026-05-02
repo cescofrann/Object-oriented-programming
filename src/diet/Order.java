@@ -1,5 +1,11 @@
 package diet;
 
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
 /**
  * Represents and order issued by an {@link Customer} for a {@link Restaurant}.
  *
@@ -12,6 +18,13 @@ package diet;
  * </pre>
  */
 public class Order {
+	private Customer cliente;
+	private Restaurant ristorante;
+	private Time oraConsegna;
+	private OrderStatus statoOrdine = OrderStatus.ORDERED;
+	private PaymentMethod metodoPagamento = PaymentMethod.CASH;
+	private SortedMap<Menu, Integer> mapMenu = new TreeMap<>(Comparator.comparing(Menu::getName));
+
 
 	/**
 	 * Possible order statuses
@@ -32,6 +45,7 @@ public class Order {
 	 * @param pm the payment method
 	 */
 	public void setPaymentMethod(PaymentMethod pm) {
+		metodoPagamento = pm;
 	}
 
 	/**
@@ -39,7 +53,7 @@ public class Order {
 	 * @return the current method
 	 */
 	public PaymentMethod getPaymentMethod() {
-		return null;
+		return metodoPagamento;
 	}
 
 	/**
@@ -47,6 +61,7 @@ public class Order {
 	 * @param os new status
 	 */
 	public void setStatus(OrderStatus os) {
+		statoOrdine = os;
 	}
 
 	/**
@@ -55,7 +70,7 @@ public class Order {
 	 * @return current status
 	 */
 	public OrderStatus getStatus() {
-		return null;
+		return statoOrdine;
 	}
 
 	/**
@@ -66,7 +81,34 @@ public class Order {
 	 * @return the order itself (allows method chaining)
 	 */
 	public Order addMenus(String menu, int quantity) {
-		return null;
+		Menu m = ristorante.getMenu(menu);
+		mapMenu.put(m, quantity);
+		return this;
+	}
+
+	private void setOraConsegna(Time time){
+		if(this.ristorante.isOpenAt(time.toString())){
+			this.oraConsegna = time;
+		}else{
+			this.oraConsegna = this.ristorante.nextOpen(time);
+		}
+	}
+	
+	public Order(Customer cliente, Restaurant ristorante, Time oraConsegna) {
+		this.cliente = cliente;
+		this.ristorante = ristorante;
+		setOraConsegna(oraConsegna);
+	}
+	
+	
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append(ristorante.getName() + ", " + cliente.toString() + " : ("+oraConsegna.toString()+"):\n");
+		for (Map.Entry<Menu, Integer> e : mapMenu.entrySet()) {
+			sb.append("\t" + e.getKey().getName()+ "->"+ e.getValue()+"\n");
+		}
+		return sb.toString();
 	}
 	
 }

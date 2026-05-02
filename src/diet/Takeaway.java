@@ -10,6 +10,7 @@ import java.util.*;
 public class Takeaway {
 	private Map<String, Restaurant> restaurants = new HashMap<>();
 	private SortedMap<String, Customer> clienti = new TreeMap<>();
+	private ArrayList<Order> ordini = new ArrayList<>();
 	/**
 	 * Creates a new restaurant with a given name
 	 *
@@ -65,7 +66,9 @@ public class Takeaway {
 	 * @return order object
 	 */
 	public Order createOrder(Customer customer, String restaurantName, String time) {
-		return null;
+		Order o = new Order(customer, restaurants.get(restaurantName), new Time(time));
+		ordini.add(o);
+		return o;
 	}
 
 	/**
