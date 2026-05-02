@@ -1,7 +1,6 @@
 package diet;
 
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -20,7 +19,11 @@ import java.util.TreeMap;
 public class Order {
 	private Customer cliente;
 	private Restaurant ristorante;
+
 	private Time oraConsegna;
+
+
+
 	private OrderStatus statoOrdine = OrderStatus.ORDERED;
 	private PaymentMethod metodoPagamento = PaymentMethod.CASH;
 	private SortedMap<Menu, Integer> mapMenu = new TreeMap<>(Comparator.comparing(Menu::getName));
@@ -71,6 +74,16 @@ public class Order {
 	 */
 	public OrderStatus getStatus() {
 		return statoOrdine;
+	}
+
+	public Restaurant getRistorante() {
+		return ristorante;
+	}
+	public Customer getCliente() {
+		return cliente;
+	}	
+	public Time getOraConsegna() {
+		return oraConsegna;
 	}
 
 	/**
