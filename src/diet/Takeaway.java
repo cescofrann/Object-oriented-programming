@@ -66,8 +66,10 @@ public class Takeaway {
 	 * @return order object
 	 */
 	public Order createOrder(Customer customer, String restaurantName, String time) {
-		Order o = new Order(customer, restaurants.get(restaurantName), new Time(time));
+		Restaurant r = restaurants.get(restaurantName);
+		Order o = new Order(customer, r, new Time(time));
 		ordini.add(o);
+		r.addOrdine(o);
 		return o;
 	}
 
@@ -78,6 +80,14 @@ public class Takeaway {
 	 * @return the sorted collection of restaurants
 	 */
 	public Collection<Restaurant> openRestaurants(String time){
-		return null;
+		SortedMap<String, Restaurant> ristAperti = new TreeMap<>();
+		for(Restaurant r : restaurants.values() ) {
+			if (r.isOpenAt(time)) {
+				ristAperti.put(r.getName(), r);
+			}
+		}
+		return ristAperti.values();
 	}
 }
+
+

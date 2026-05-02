@@ -1,6 +1,7 @@
 package diet;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -9,11 +10,12 @@ import diet.Order.OrderStatus;
 /**
  * Represents a restaurant class with given opening times and a set of menus.
  */
-public class Restaurant {
+public class Restaurant{
 	private String name;
 	private Map<String, Menu> mapMenu = new HashMap<>();
 
 	private ArrayList<Time[]> orari= new ArrayList<>();
+	private ArrayList<Order> ordini = new ArrayList<>();
 	/**
 	 * retrieves the name of the restaurant.
 	 *
@@ -48,7 +50,7 @@ public class Restaurant {
 	public boolean isOpenAt(String time){
 		Time t = new Time(time);
 		for (Time[] times : orari) {
-			if(t.compareTo(times[0])>=0 && t.compareTo(times[1])<=0)
+			if(t.compareTo(times[0])>=0 && t.compareTo(times[1])<0)
 				return true;
 		}
 		return false;
@@ -56,13 +58,10 @@ public class Restaurant {
 
 	public Time nextOpen(Time time){
 		int i=0;
-
 		while(orari.get(i)[1].compareTo(time)<0){
 			i++;
 		}
-
 		Time t = i>orari.size()?orari.get(0)[0]:orari.get(i)[0]; 
-		
 		return t;
 	}
 
@@ -85,6 +84,9 @@ public class Restaurant {
 		return mapMenu.get(name);
 	}
 
+	public void addOrdine(Order o){
+		ordini.add(o);
+	}
 	/**
 	 * Retrieve all order with a given status with all the relative details in text format.
 	 *
@@ -92,7 +94,16 @@ public class Restaurant {
 	 * @return textual representation of orders
 	 */
 	public String ordersWithStatus(OrderStatus status) {
-		return null;
+		ordini.sort(Comparator.comparing((Order o)-> o.getRistorante().getName()).thenComparing(Order::getCliente).thenComparing(Order::getOraConsegna));
+
+		StringBuilder sb = new StringBuilder();
+		for (Order o : ordini) {
+			if(o.getStatus() == status){
+				sb.append(o.toString());
+			}
+		}
+
+		return sb.toString();
 	}
 
 	public Restaurant(String name) {
