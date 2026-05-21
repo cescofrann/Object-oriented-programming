@@ -11,13 +11,35 @@ import java.util.Optional;
  *
  */
 public class MountainHut {
+	private final String name;
+	private final Municipality municipality;
+	private Optional<Integer> altitude;
+	private String category;
+	private int bedsNumber;
+
+	public MountainHut(String name, String category, Integer bedsNumber, Municipality municipality) {
+		this.name = name;
+		this.municipality = municipality;
+		this.category = category;
+		this.bedsNumber = bedsNumber;
+		altitude = Optional.empty();
+	}
+	
+	public MountainHut(String name, Integer altitude, String category, Integer bedsNumber, Municipality municipality) {
+		this.name = name;
+		this.municipality = municipality;
+		this.altitude = Optional.ofNullable(altitude);
+		this.category = category;
+		this.bedsNumber = bedsNumber;
+	}
+
 
 	/**
 	 * Retrieves the name of the hut
 	 * @return name of the hut
 	 */
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	/**
@@ -26,7 +48,7 @@ public class MountainHut {
 	 * @return optional hut altitude
 	 */
 	public Optional<Integer> getAltitude() {
-		return Optional.empty();
+		return altitude;
 	}
 
 	/**
@@ -34,7 +56,7 @@ public class MountainHut {
 	 * @return hut category
 	 */
 	public String getCategory() {
-		return null;
+		return category;
 	}
 
 	/**
@@ -42,7 +64,7 @@ public class MountainHut {
 	 * @return number of beds
 	 */
 	public Integer getBedsNumber() {
-		return null;
+		return bedsNumber;
 	}
 
 	/**
@@ -50,6 +72,6 @@ public class MountainHut {
 	 * @return hut municipality
 	 */
 	public Municipality getMunicipality() {
-		return null;
+		return municipality;
 	}
 }

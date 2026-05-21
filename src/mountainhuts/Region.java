@@ -14,7 +14,10 @@ import java.util.*;
  *
  */
 public class Region {
-
+	private final String Name;
+	private List<AltitudineRanges> ranges;
+	private Map<String, Municipality> comuni;
+	private Map<String, MountainHut> rifugi;
 	/**
 	 * Create a region with the given name.
 	 * 
@@ -22,6 +25,10 @@ public class Region {
 	 *            the name of the region
 	 */
 	public Region(String name) {
+		this.Name = name;
+		ranges = new ArrayList<>();
+		comuni = new HashMap<>();
+		rifugi = new HashMap<>();
 	}
 
 	/**
@@ -30,7 +37,7 @@ public class Region {
 	 * @return the name of the region
 	 */
 	public String getName() {
-		return null;
+		return this.Name;
 	}
 
 	/**
@@ -41,7 +48,10 @@ public class Region {
 	 *            an array of textual ranges
 	 */
 	public void setAltitudeRanges(String... ranges) {
-		// to be implemented
+		for (String range : ranges) {
+				AltitudineRanges a = new AltitudineRanges(range);
+				this.ranges.add(a);
+		}
 	}
 
 	/**
@@ -53,7 +63,11 @@ public class Region {
 	 * @return a string representing the range
 	 */
 	public String getAltitudeRange(Integer altitude) {
-		return null;
+		Optional<String> o = ranges.stream()
+			.filter(e -> (e.getMaxAlt() >= altitude && e.getMinAlt() <= altitude))
+			.map(r->r.toString())
+			.findAny();
+		return o.orElse(AltitudineRanges.DEFAULT.toString());
 	}
 
 	/**
@@ -64,7 +78,7 @@ public class Region {
 	 * @return a collection of municipalities
 	 */
 	public Collection<Municipality> getMunicipalities() {
-		return null;
+		return Collections.unmodifiableCollection(comuni.values());
 	}
 
 	/**
@@ -75,7 +89,7 @@ public class Region {
 	 * @return a collection of mountain huts
 	 */
 	public Collection<MountainHut> getMountainHuts() {
-		return null;
+		return Collections.unmodifiableCollection(rifugi.values());
 	}
 
 	/**
@@ -91,7 +105,7 @@ public class Region {
 	 * @return the municipality
 	 */
 	public Municipality createOrGetMunicipality(String name, String province, Integer altitude) {
-		return null;
+		return comuni.computeIfAbsent(name, (m)-> new Municipality(name, province, altitude));
 	}
 
 	/**
@@ -110,7 +124,7 @@ public class Region {
 	 */
 	public MountainHut createOrGetMountainHut(String name, String category, 
 											  Integer bedsNumber, Municipality municipality) {
-		return null;
+		return rifugi.computeIfAbsent(name, (m)-> new MountainHut(name, category, bedsNumber, municipality));
 	}
 
 	/**
@@ -131,7 +145,7 @@ public class Region {
 	 */
 	public MountainHut createOrGetMountainHut(String name, Integer altitude, String category, 
 											  Integer bedsNumber, Municipality municipality) {
-		return null;
+		return rifugi.computeIfAbsent(name, (m)-> new MountainHut(name, altitude, category, bedsNumber, municipality));
 	}
 
 	/**
