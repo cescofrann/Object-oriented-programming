@@ -15,7 +15,7 @@ public class MountainHut {
 	private final Municipality municipality;
 	private Optional<Integer> altitude;
 	private String category;
-	private int bedsNumber;
+	private Integer bedsNumber;
 
 	public MountainHut(String name, String category, Integer bedsNumber, Municipality municipality) {
 		this.name = name;
@@ -31,6 +31,14 @@ public class MountainHut {
 		this.altitude = Optional.ofNullable(altitude);
 		this.category = category;
 		this.bedsNumber = bedsNumber;
+	}
+
+	public MountainHut(String completa){
+		String vet[] = completa.split(";");
+		this.municipality = new Municipality(vet[1], vet[0], Integer.valueOf(vet[2]));
+		this.name = vet[3];
+		this.altitude = Optional.ofNullable(Integer.valueOf(vet[4]));
+		this.bedsNumber = Integer.valueOf(vet[5]);
 	}
 
 
@@ -74,4 +82,12 @@ public class MountainHut {
 	public Municipality getMunicipality() {
 		return municipality;
 	}
+
+	@Override
+	public String toString() {
+		return name + "," + municipality + "," + altitude + ","
+				+ category + "," + bedsNumber;
+	}
+
+	
 }

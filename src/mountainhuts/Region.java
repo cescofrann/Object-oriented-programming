@@ -4,6 +4,9 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Class {@code Region} represents the main facade
@@ -14,7 +17,7 @@ import java.util.*;
  *
  */
 public class Region {
-	private final String Name;
+	private final String name;
 	private List<AltitudineRanges> ranges;
 	private Map<String, Municipality> comuni;
 	private Map<String, MountainHut> rifugi;
@@ -25,7 +28,7 @@ public class Region {
 	 *            the name of the region
 	 */
 	public Region(String name) {
-		this.Name = name;
+		this.name = name;
 		ranges = new ArrayList<>();
 		comuni = new HashMap<>();
 		rifugi = new HashMap<>();
@@ -37,7 +40,7 @@ public class Region {
 	 * @return the name of the region
 	 */
 	public String getName() {
-		return this.Name;
+		return this.name;
 	}
 
 	/**
@@ -66,8 +69,12 @@ public class Region {
 		Optional<String> o = ranges.stream()
 			.filter(e -> (e.getMaxAlt() >= altitude && e.getMinAlt() <= altitude))
 			.map(r->r.toString())
-			.findAny();
+			.findFirst();
 		return o.orElse(AltitudineRanges.DEFAULT.toString());
+	}
+
+	private String getAltitudeRange(MountainHut m){
+		return getAltitudeRange(m.getAltitude().orElseGet(()->m.getMunicipality().getAltitude()));
 	}
 
 	/**
@@ -173,7 +180,29 @@ public class Region {
 	public static Region fromFile(String name, String file) {
 		Objects.requireNonNull(name);
 		Objects.requireNonNull(file);
-		return null;
+
+		Region r = new Region(name);
+
+
+		List<String> l = readData(file);
+
+		List<MountainHut> lista = l.stream()
+			.skip(1)
+			.map(s->{
+				String vet[] = s.split(";");
+				Municipality m = r.createOrGetMunicipality(vet[1], vet[0], Integer.valueOf(vet[2]));
+
+
+				return r.createOrGetMountainHut(vet[3],  vet[4].isEmpty()?null:Integer.valueOf(vet[4]), vet[5], Integer.valueOf(vet[6]), m);
+			})
+			.collect(Collectors.toList());
+
+		lista.forEach(rif->{
+			if(rif.getAltitude().isPresent())
+				r.createOrGetMountainHut(rif.getName(),rif.getAltitude().orElse(null) , rif.getCategory(), rif.getBedsNumber(),rif.getMunicipality());
+			});
+
+		return r;
 	}
 
 	/**
@@ -199,7 +228,13 @@ public class Region {
 	 *         value
 	 */
 	public Map<String, Long> countMunicipalitiesPerProvince() {
-		return null;
+		Map<String, Long> mappa = getMunicipalities().stream()
+			.collect(Collectors.groupingBy(
+				Municipality::getProvince,
+				HashMap::new,
+				Collectors.counting()
+			));
+		return mappa;
 	}
 
 	/**
@@ -209,7 +244,17 @@ public class Region {
 	 *         municipality as key and the number of mountain huts as value
 	 */
 	public Map<String, Map<String, Long>> countMountainHutsPerMunicipalityPerProvince() {
-		return null;
+		Map<String, Map<String, Long>> mappa = getMountainHuts().stream()
+			.collect(Collectors.groupingBy(
+				m->m.getMunicipality().getProvince(),  // raggruppo per provincia e creo una mappa
+				HashMap::new,
+				Collectors.groupingBy( //il valore della mappa è un'altra mappa con chiave il nome del paese e come valore il numero di occorrenze per quel paese
+					m->m.getMunicipality().getName(),
+					HashMap::new,
+					Collectors.counting()
+			)
+			));
+		return mappa;
 	}
 
 	/**
@@ -220,7 +265,12 @@ public class Region {
 	 *         as value
 	 */
 	public Map<String, Long> countMountainHutsPerAltitudeRange() {
-		return null;
+		Map<String, Long> mappa = getMountainHuts().stream()
+			.collect(Collectors.groupingBy(
+				this::getAltitudeRange, //m->getAltitudeRange(m)
+				Collectors.counting()
+			));
+		return mappa;
 	}
 
 	/**
@@ -230,7 +280,12 @@ public class Region {
 	 * @return a map with the province as key and the total number of beds as value
 	 */
 	public Map<String, Integer> totalBedsNumberPerProvince() {
-		return null;
+		Map<String, Integer> mappa = getMountainHuts().stream()
+			.collect(Collectors.groupingBy(
+				m->m.getMunicipality().getProvince(),
+				Collectors.summingInt(m->m.getBedsNumber())
+			));
+		return mappa;
 	}
 
 	/**
@@ -241,8 +296,16 @@ public class Region {
 	 * @return a map with the altitude range as key and the maximum number of beds
 	 *         as value
 	 */
-	public Map<String, Optional<Integer>> maximumBedsNumberPerAltitudeRange() {
-		return null;
+	public Map<String, Optional<Integer>> maximumBedsNumberPerAltitudeRange() { // raggruppo per altitudine (chiave) di ogni MountainHut. Ogni valore (Mountainhut) rispettivo alla relativa chiave lo sovrascrivo con il numero dei suoi letti e poi considero solo il massimo  
+		Map<String, Optional<Integer>> mappa = getMountainHuts().stream()
+			.collect(Collectors.groupingBy(
+				this::getAltitudeRange, // m->getAltitudeRange(m), chiave della mappa e del raggruppamento
+				Collectors.mapping(
+					MountainHut::getBedsNumber, //sostituisce i valori senza cambiare il raggruppamento precedente
+					Collectors.maxBy(Comparator.naturalOrder()) 
+				)
+			));
+		return mappa;
 	}
 
 	/**
@@ -253,7 +316,31 @@ public class Region {
 	 *         list of municipality names as value
 	 */
 	public Map<Long, List<String>> municipalityNamesPerCountOfMountainHuts() {
-		return null;
+		Map<Long, List<String>> mappa = getMountainHuts().stream()
+			.collect(Collectors.collectingAndThen(
+				Collectors.groupingBy(
+					(MountainHut m)-> m.getMunicipality().getName(),
+					TreeMap::new,
+					Collectors.counting()
+				),
+				me -> me.entrySet().stream()
+					.collect(Collectors.groupingBy(
+						Map.Entry::getValue,
+						Collectors.mapping(
+							Map.Entry::getKey, 
+							Collectors.toList())
+					))
+			)		
+		);
+			
+		return mappa;
 	}
 
+	@Override
+	public String toString() {
+		return "Region [name=" + name + ", ranges=" + ranges + ", comuni=" + comuni + ", rifugi=" + rifugi + "]";
+	}
+
+
+	
 }
