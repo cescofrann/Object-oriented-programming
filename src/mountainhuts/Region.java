@@ -228,10 +228,11 @@ public class Region {
 	 *         value
 	 */
 	public Map<String, Long> countMunicipalitiesPerProvince() {
-		Map<String, Long> mappa = getMunicipalities().stream()
+		Map<String, Long> mappa = getMountainHuts().stream()
+			.map(MountainHut::getMunicipality)
+			.distinct() // devo contare solo una volta i comuni che hanno più mountainhut
 			.collect(Collectors.groupingBy(
 				Municipality::getProvince,
-				HashMap::new,
 				Collectors.counting()
 			));
 		return mappa;
@@ -270,6 +271,13 @@ public class Region {
 				this::getAltitudeRange, //m->getAltitudeRange(m)
 				Collectors.counting()
 			));
+
+		//la mappa ha per ora solo il numero di mh in range con un conto >0, memorizziamo anche quelli =0
+		ranges.stream()
+			.map(AltitudineRanges::toString)
+			.forEach(s->{
+				mappa.putIfAbsent(s, Long.valueOf(0));
+			});
 		return mappa;
 	}
 
@@ -305,6 +313,13 @@ public class Region {
 					Collectors.maxBy(Comparator.naturalOrder()) 
 				)
 			));
+
+			//aggiungiamo alla mappa i range senza mountainhut
+			ranges.stream()
+				.map(AltitudineRanges::toString)
+				.forEach(s->{
+					mappa.putIfAbsent(s, Optional.of(0));
+				});
 		return mappa;
 	}
 
@@ -325,10 +340,10 @@ public class Region {
 				),
 				me -> me.entrySet().stream()
 					.collect(Collectors.groupingBy(
-						Map.Entry::getValue,
+						Map.Entry::getValue, // raggruppo le coppie (chiave, valore) per il valore. ((valore)->(chiave, valore); ...)
 						Collectors.mapping(
-							Map.Entry::getKey, 
-							Collectors.toList())
+							Map.Entry::getKey, // senza cambiare il raggruppamento precedente sostituisco le coppie con solo la loro chiave ((valore)->(chiave); ...)
+							Collectors.toList()) // aggiungo ad una lista tutte le vecchie chiavi che sono state raggruppate perchè associate inizialmente allo stesso valore ((valore)->(chiave1, chiave2, chiave3); ...)
 					))
 			)		
 		);
