@@ -33,14 +33,6 @@ public class MountainHut {
 		this.bedsNumber = bedsNumber;
 	}
 
-	public MountainHut(String completa){
-		String vet[] = completa.split(";");
-		this.municipality = new Municipality(vet[1], vet[0], Integer.valueOf(vet[2]));
-		this.name = vet[3];
-		this.altitude = Optional.ofNullable(Integer.valueOf(vet[4]));
-		this.bedsNumber = Integer.valueOf(vet[5]);
-	}
-
 
 	/**
 	 * Retrieves the name of the hut
