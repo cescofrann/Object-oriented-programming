@@ -19,11 +19,12 @@ public class Social {
    * @throws PersonExistsException in case of duplicate code
    */
   public void addPerson(String code, String name, String surname) throws PersonExistsException {
-    if (personRepository.findById(code).isPresent()){    // check if db already contains the code
-        throw new PersonExistsException();
+    Optional<Person> persona = personRepository.findById(code);
+    if(persona.isPresent()){
+      throw new PersonExistsException();
+    }else{
+      personRepository.save(new Person(code, name, surname));
     }
-    Person person = new Person(code, name, surname);    // create the person as a POJO
-    personRepository.save(person);                      // save it to db
   }
 
   /**
@@ -36,7 +37,11 @@ public class Social {
    * @throws NoSuchCodeException if a person with that code does not exist
    */
   public String getPerson(String code) throws NoSuchCodeException {
-    return null; // TO BE IMPLEMENTED
+    Optional<Person> p = personRepository.findById(code);
+    if(p.isEmpty()){
+      throw new NoSuchCodeException();
+    }
+    return p.get().toString(); 
   }
 
   /**

@@ -32,5 +32,12 @@ class Person {
     return surname;
   }
 
+  @Override
+  public String toString() {
+    return code + " " +name + " " + surname;
+  }
+
+  
+
   //....
 }
