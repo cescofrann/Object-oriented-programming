@@ -9,7 +9,13 @@ import java.util.*;
 public class Social {
 
   private final PersonRepository personRepository = new PersonRepository();
-  
+
+  public Person trovaPers(String code) throws NoSuchCodeException {
+    Optional<Person> optional = personRepository.findById(code);
+    if(optional.isEmpty()) throw new NoSuchCodeException();
+    return optional.get();
+  }
+
   /**
    * Creates a new account for a person
    * 
@@ -19,10 +25,10 @@ public class Social {
    * @throws PersonExistsException in case of duplicate code
    */
   public void addPerson(String code, String name, String surname) throws PersonExistsException {
-    Optional<Person> persona = personRepository.findById(code);
-    if(persona.isPresent()){
+   Optional<Person> persona = personRepository.findById(code);
+    if (persona.isPresent()) {
       throw new PersonExistsException();
-    }else{
+    } else {
       personRepository.save(new Person(code, name, surname));
     }
   }
@@ -37,17 +43,15 @@ public class Social {
    * @throws NoSuchCodeException if a person with that code does not exist
    */
   public String getPerson(String code) throws NoSuchCodeException {
-    Optional<Person> p = personRepository.findById(code);
-    if(p.isEmpty()){
-      throw new NoSuchCodeException();
-    }
-    return p.get().toString(); 
+   Person p = trovaPers(code);
+    return p.toString();
   }
 
   /**
    * Define a friendship relationship between two persons given their codes.
    * <p>
-   * Friendship is bidirectional: if person A is adding as friend person B, that means
+   * Friendship is bidirectional: if person A is adding as friend person B, that
+   * means
    * that person B automatically adds as friend person A.
    * 
    * @param codePerson1 first person code
@@ -56,7 +60,12 @@ public class Social {
    */
   public void addFriendship(String codePerson1, String codePerson2)
       throws NoSuchCodeException {
-    // TO BE IMPLEMENTED
+    Person p1 = trovaPers(codePerson1);
+    Person p2 = trovaPers(codePerson2);
+    p1.addAmico(p2);
+
+    personRepository.update(p1);
+    personRepository.update(p2);
   }
 
   /**
@@ -68,7 +77,9 @@ public class Social {
    */
   public Collection<String> listOfFriends(String codePerson)
       throws NoSuchCodeException {
-    return null; // TO BE IMPLEMENTED
+    Person p = trovaPers(codePerson);
+
+    return p.getAmici();
   }
 
   /**
@@ -95,7 +106,7 @@ public class Social {
    * Modifies the group name
    * 
    * @param groupName name of the group
-   * @throws NoSuchCodeException if the original group name does not exist
+   * @throws NoSuchCodeException  if the original group name does not exist
    * @throws GroupExistsException if the target group name already exist
    */
   public void updateGroupName(String groupName, String newName) throws NoSuchCodeException, GroupExistsException {
@@ -167,7 +178,7 @@ public class Social {
    * add a new post by a given account
    * 
    * @param authorCode the id of the post author
-   * @param text   the content of the post
+   * @param text       the content of the post
    * @return a unique id of the post
    */
   public String post(String authorCode, String text) {
@@ -177,7 +188,7 @@ public class Social {
   /**
    * retrieves the content of the given post
    * 
-   * @param pid    the id of the post
+   * @param pid the id of the post
    * @return the content of the post
    */
   public String getPostContent(String pid) {
@@ -187,7 +198,7 @@ public class Social {
   /**
    * retrieves the timestamp of the given post
    * 
-   * @param pid    the id of the post
+   * @param pid the id of the post
    * @return the timestamp of the post
    */
   public long getTimestamp(String pid) {
