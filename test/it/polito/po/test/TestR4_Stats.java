@@ -12,7 +12,6 @@ class TestR4_Stats {
 
   @BeforeAll
   static void populateDb() throws PersonExistsException, NoSuchCodeException, GroupExistsException {
-    JPAUtil.setTestMode();
     Social m = new Social();
 
     m.addPerson("ABCD", "Ricardo", "Kaka");

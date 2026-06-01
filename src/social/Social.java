@@ -1,6 +1,7 @@
 package social;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Facade class for the social network system.
@@ -16,11 +17,10 @@ public class Social {
     return optional.orElseThrow(NoSuchCodeException::new);
   }
 
-  public Group trovaGroup(String groupName) throws NoSuchCodeException{
+  public Group trovaGroup(String groupName) throws NoSuchCodeException {
     Optional<Group> optional = groupRepository.findByName(groupName);
-    return optional.orElseThrow(()->new NoSuchCodeException());
+    return optional.orElseThrow(() -> new NoSuchCodeException());
   }
-
 
   /**
    * Creates a new account for a person
@@ -85,6 +85,10 @@ public class Social {
     return personRepository.getAmicizie(p);
   }
 
+  public Collection<String> listOfFriends(Person person) {
+    return personRepository.getAmicizie(person);
+  }
+
   /**
    * Creates a new group with the given name
    * 
@@ -93,8 +97,9 @@ public class Social {
    */
   public void addGroup(String groupName) throws GroupExistsException {
     Optional<Group> g = groupRepository.findByName(groupName);
-    if(g.isPresent()) throw new GroupExistsException();
-    else{
+    if (g.isPresent())
+      throw new GroupExistsException();
+    else {
       Group g1 = new Group(groupName);
       groupRepository.save(g1);
     }
@@ -121,10 +126,10 @@ public class Social {
   public void updateGroupName(String groupName, String newName) throws NoSuchCodeException, GroupExistsException {
     Group g = trovaGroup(groupName);
     Optional<Group> g2 = groupRepository.findByName(newName);
-    if(g2.isEmpty()){
+    if (g2.isEmpty()) {
       g.setName(newName);
       groupRepository.update(g);
-    }else{
+    } else {
       throw new GroupExistsException();
     }
   }
@@ -149,7 +154,7 @@ public class Social {
     Group g = trovaGroup(groupName);
     Person p = trovaPers(codePerson);
 
-    JPAUtil.transaction(em->{
+    JPAUtil.transaction(em -> {
       Group gp = em.merge(g);
       Person pp = em.merge(p);
 
@@ -167,7 +172,7 @@ public class Social {
    * @param groupName name of the group
    * @return collection of person codes
    */
-  public Collection<String> listOfPeopleInGroup(String groupName){
+  public Collection<String> listOfPeopleInGroup(String groupName) {
     return groupRepository.getGroupIsc(groupName);
   }
 
@@ -178,7 +183,12 @@ public class Social {
    * @return the code of the person
    */
   public String personWithLargestNumberOfFriends() {
-    return null; // TO BE IMPLEMENTED
+    return JPAUtil.executeInContext( () ->
+          personRepository.findAll().stream()
+          .max(Comparator.comparingInt(p -> p.getAmici().size()))
+          .map(Person::getCode)
+          .orElse(null));
+    
   }
 
   /**
@@ -187,7 +197,11 @@ public class Social {
    * @return the name of the group
    */
   public String largestGroup() {
-    return null; // TO BE IMPLEMENTED
+    return JPAUtil.executeInContext(()->{
+      return groupRepository.findAll().stream()
+        .max(Comparator.comparingInt(g->g.getIscritti().size()))
+        .map(Group::getName).orElse(null);
+    });
   }
 
   /**
@@ -197,7 +211,12 @@ public class Social {
    * @return the code of the person
    */
   public String personInLargestNumberOfGroups() {
-    return null; // TO BE IMPLEMENTED
+    return JPAUtil.executeInContext( () ->
+        personRepository.findAll().stream()
+          .max(Comparator.comparingInt(
+                  p -> p.getGruppi().size()))
+          .map(Person::getCode).orElse(null)
+      );
   }
 
   // R5

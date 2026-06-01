@@ -31,7 +31,6 @@ public class JPAUtil {
   private JPAUtil(){ /* Cannot instantiate! */}
 
   private static EntityManagerFactory getCurrentFactory() {
-    setTestMode();
     if (emf == null || !emf.isOpen()) {
       emf = Persistence.createEntityManagerFactory(currentPUName);
     }
@@ -60,6 +59,7 @@ public class JPAUtil {
   public static EntityManager getEntityManager() {
     EntityManager currentEm = currentManager.get();
     if(currentEm == null || !currentEm.isOpen()){
+      setTestMode();
       IO.println("*** new EntityManager");
       currentEm = getCurrentFactory().createEntityManager();
       currentManager.set(currentEm);

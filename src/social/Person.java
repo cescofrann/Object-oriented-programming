@@ -20,6 +20,8 @@ class Person {
   @ManyToMany(fetch = FetchType.LAZY, mappedBy = "iscritti")
   private List<Group> gruppi;
 
+
+
   Person() {
     // default constructor is needed by JPA
   }
@@ -60,6 +62,9 @@ class Person {
   public void addGroup(Group g){
     gruppi.add(g);
   }
-
+  
+  public List<Group> getGruppi() {
+    return gruppi;
+  }
   //....
 }
