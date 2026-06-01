@@ -9,13 +9,18 @@ import java.util.*;
 public class Social {
 
   private final PersonRepository personRepository = new PersonRepository();
+  private final GroupRepository groupRepository = new GroupRepository();
 
   public Person trovaPers(String code) throws NoSuchCodeException {
     Optional<Person> optional = personRepository.findById(code);
-    if (optional.isEmpty())
-      throw new NoSuchCodeException();
-    return optional.get();
+    return optional.orElseThrow(NoSuchCodeException::new);
   }
+
+  public Group trovaGroup(String groupName) throws NoSuchCodeException{
+    Optional<Group> optional = groupRepository.findByName(groupName);
+    return optional.orElseThrow(()->new NoSuchCodeException());
+  }
+
 
   /**
    * Creates a new account for a person
@@ -87,7 +92,12 @@ public class Social {
    * @throws GroupExistsException if a group with given name does not exist
    */
   public void addGroup(String groupName) throws GroupExistsException {
-    // TO BE IMPLEMENTED
+    Optional<Group> g = groupRepository.findByName(groupName);
+    if(g.isPresent()) throw new GroupExistsException();
+    else{
+      Group g1 = new Group(groupName);
+      groupRepository.save(g1);
+    }
   }
 
   /**
@@ -97,7 +107,8 @@ public class Social {
    * @throws NoSuchCodeException if a group with given name does not exist
    */
   public void deleteGroup(String groupName) throws NoSuchCodeException {
-    // TO BE IMPLEMENTED
+    Group g = trovaGroup(groupName);
+    groupRepository.delete(g);
   }
 
   /**
@@ -108,7 +119,14 @@ public class Social {
    * @throws GroupExistsException if the target group name already exist
    */
   public void updateGroupName(String groupName, String newName) throws NoSuchCodeException, GroupExistsException {
-    // TO BE IMPLEMENTED
+    Group g = trovaGroup(groupName);
+    Optional<Group> g2 = groupRepository.findByName(newName);
+    if(g2.isEmpty()){
+      g.setName(newName);
+      groupRepository.update(g);
+    }else{
+      throw new GroupExistsException();
+    }
   }
 
   /**
@@ -117,7 +135,7 @@ public class Social {
    * @return the collection of group names
    */
   public Collection<String> listOfGroups() {
-    return null; // TO BE IMPLEMENTED
+    return groupRepository.findAll().stream().map(Group::toString).toList();
   }
 
   /**
@@ -128,7 +146,19 @@ public class Social {
    * @throws NoSuchCodeException in case the code or group name do not exist
    */
   public void addPersonToGroup(String codePerson, String groupName) throws NoSuchCodeException {
-    // TO BE IMPLEMENTED
+    Group g = trovaGroup(groupName);
+    Person p = trovaPers(codePerson);
+
+    JPAUtil.transaction(em->{
+      Group gp = em.merge(g);
+      Person pp = em.merge(p);
+
+      gp.addIscritto(pp);
+      pp.addGroup(gp);
+
+      em.merge(pp);
+      em.merge(gp);
+    });
   }
 
   /**
@@ -137,8 +167,8 @@ public class Social {
    * @param groupName name of the group
    * @return collection of person codes
    */
-  public Collection<String> listOfPeopleInGroup(String groupName) {
-    return null; // TO BE IMPLEMENTED
+  public Collection<String> listOfPeopleInGroup(String groupName){
+    return groupRepository.getGroupIsc(groupName);
   }
 
   /**
