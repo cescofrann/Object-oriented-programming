@@ -12,7 +12,8 @@ public class Social {
 
   public Person trovaPers(String code) throws NoSuchCodeException {
     Optional<Person> optional = personRepository.findById(code);
-    if(optional.isEmpty()) throw new NoSuchCodeException();
+    if (optional.isEmpty())
+      throw new NoSuchCodeException();
     return optional.get();
   }
 
@@ -25,7 +26,7 @@ public class Social {
    * @throws PersonExistsException in case of duplicate code
    */
   public void addPerson(String code, String name, String surname) throws PersonExistsException {
-   Optional<Person> persona = personRepository.findById(code);
+    Optional<Person> persona = personRepository.findById(code);
     if (persona.isPresent()) {
       throw new PersonExistsException();
     } else {
@@ -43,7 +44,7 @@ public class Social {
    * @throws NoSuchCodeException if a person with that code does not exist
    */
   public String getPerson(String code) throws NoSuchCodeException {
-   Person p = trovaPers(code);
+    Person p = trovaPers(code);
     return p.toString();
   }
 
@@ -62,10 +63,7 @@ public class Social {
       throws NoSuchCodeException {
     Person p1 = trovaPers(codePerson1);
     Person p2 = trovaPers(codePerson2);
-    p1.addAmico(p2);
-
-    personRepository.update(p1);
-    personRepository.update(p2);
+    personRepository.creaAmicizia(p1, p2);
   }
 
   /**
@@ -79,7 +77,7 @@ public class Social {
       throws NoSuchCodeException {
     Person p = trovaPers(codePerson);
 
-    return p.getAmici();
+    return personRepository.getAmicizie(p);
   }
 
   /**

@@ -1,12 +1,11 @@
 package social;
 
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 
 @Entity
 class Person {
@@ -15,7 +14,8 @@ class Person {
   private String name;
   private String surname;
 
-  private ArrayList<String> amici;
+  @ManyToMany(fetch = FetchType.LAZY)
+  private List<Person> amici; //è importante che nella specifica di 
 
   Person() {
     // default constructor is needed by JPA
@@ -25,18 +25,8 @@ class Person {
     this.code = code;
     this.name = name;
     this.surname = surname;
-    amici = new ArrayList<>();
   }
 
-
-  public void addAmico(Person p){
-    amici.add(p.getCode());
-    p.getAmici().add(code); 
-  }
-  
-  public ArrayList<String> getAmici() {
-    return amici;
-  }
 
   String getCode() {
     return code;
@@ -55,7 +45,14 @@ class Person {
     return code + " " +name + " " + surname;
   }
 
-  
+  public void addAmico(Person p2) {
+    this.amici.add(p2);
+    p2.getAmici().add(this);
+  }
+
+  public List<Person> getAmici(){
+    return amici;
+  }
 
   //....
 }

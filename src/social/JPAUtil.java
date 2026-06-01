@@ -26,9 +26,12 @@ public class JPAUtil {
   private static final ThreadLocal<Boolean> inTransaction = ThreadLocal.withInitial(()->false);
   private static final ThreadLocal<EntityManager> currentManager = ThreadLocal.withInitial(()->null);
 
+  // private static boolean longSessionRunning = false;
+
   private JPAUtil(){ /* Cannot instantiate! */}
 
   private static EntityManagerFactory getCurrentFactory() {
+    setTestMode();
     if (emf == null || !emf.isOpen()) {
       emf = Persistence.createEntityManagerFactory(currentPUName);
     }
@@ -228,4 +231,17 @@ public class JPAUtil {
       emf.close();
     }
   }
+
+
+    
+  // public static boolean isLongSessionRunning() {
+  //   return longSessionRunning;
+  // }
+
+  // public static void longSession(Runnable action){
+  //   longSessionRunning = true;
+  //   action.run();
+  //   longSessionRunning=false;
+  //   getEntityManager().close();
+  // }
 }
