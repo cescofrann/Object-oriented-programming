@@ -132,6 +132,8 @@ class TestR5_Posts {
 
     List<String> posts = r.getPaginatedFriendPosts("Elena66", 1, 2);
 
+    IO.println(posts);
+    
     assertNotNull(posts, "Missing paginated post for user " + author);
     assertEquals(2, posts.size(), "Wrong number of posts in page");
     String[] post = posts.get(0).split("\\s*:\\s*");

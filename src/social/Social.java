@@ -1,5 +1,6 @@
 package social;
 
+import java.security.Timestamp;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -11,6 +12,7 @@ public class Social {
 
   private final PersonRepository personRepository = new PersonRepository();
   private final GroupRepository groupRepository = new GroupRepository();
+  private final PostReposistory postRepository = new PostReposistory();
 
   public Person trovaPers(String code) throws NoSuchCodeException {
     Optional<Person> optional = personRepository.findById(code);
@@ -221,6 +223,9 @@ public class Social {
 
   // R5
 
+  private Person trovaPersUnSafe(String code){
+    return personRepository.findById(code).get();
+  }
   /**
    * add a new post by a given account
    * 
@@ -229,7 +234,10 @@ public class Social {
    * @return a unique id of the post
    */
   public String post(String authorCode, String text) {
-    return null; // TO BE IMPLEMENTED
+    Person autore = trovaPersUnSafe(authorCode);
+    Post p = new Post(text, autore);
+    postRepository.save(p);
+    return p.getCode();
   }
 
   /**
@@ -239,7 +247,8 @@ public class Social {
    * @return the content of the post
    */
   public String getPostContent(String pid) {
-    return null; // TO BE IMPLEMENTED
+    Post p = postRepository.findById(pid).get();
+    return p.getContenuto(); 
   }
 
   /**
@@ -249,7 +258,8 @@ public class Social {
    * @return the timestamp of the post
    */
   public long getTimestamp(String pid) {
-    return -1; // TO BE IMPLEMENTED
+    Post p = postRepository.findById(pid).get();
+    return p.getTimestamp();
   }
 
   /**
@@ -261,7 +271,16 @@ public class Social {
    * @return the list of posts id
    */
   public List<String> getPaginatedUserPosts(String author, int pageNo, int pageLength) {
-    return null; // TO BE IMPLEMENTED
+    return JPAUtil.executeInContext(()->{
+      Person p = personRepository.findById(author).get();
+
+      int inizio = pageLength*(pageNo-1);
+      int fine = inizio+pageLength;
+      fine = fine>p.getPosts().size()-1?fine-1:fine;
+      Comparator<Post> c= (p1,p2)->Long.compare(p1.getTimestamp(), p2.getTimestamp());
+
+      return p.getPosts().stream().sorted(c.reversed()).map(Post::getCode).toList().subList(inizio, fine);
+    });
   }
 
   /**
@@ -273,8 +292,27 @@ public class Social {
    * @param pageLength page length
    * @return the list of posts key elements
    */
-  public List<String> getPaginatedFriendPosts(String author, int pageNo, int pageLength) {
-    return null; // TO BE IMPLEMENTED
+  public List<String> getPaginatedFriendPosts(String utente, int pageNo, int pageLength) {
+    return JPAUtil.executeInContext(()->{
+      List<Person> lista = personRepository.findById(utente).get().getAmici();
+
+      Comparator<Post> c= (p1,p2)->Long.compare(p1.getTimestamp(), p2.getTimestamp());
+      
+      
+      List<String> ris = lista.stream().flatMap(a->
+        a.getPosts().stream().map(p->a.getCode()+":"+p.getCode()+"-"+p.getTimestamp())).sorted((s1, s2)->{
+          String t1 = s1.split("-")[1];
+          String t2 = s2.split("-")[1];
+          return Long.compare(Long.valueOf(t2), Long.valueOf(t1));
+        }).map(s->s.split("-")[0])
+        .toList();
+        
+        int inizio = pageLength*(pageNo-1);
+        int fine = inizio+pageLength;
+        fine = fine>ris.size()-1?fine-1:fine;
+      return ris.subList(inizio, fine);
+    });
+
   }
 
 }

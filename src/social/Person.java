@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 
 @Entity
 class Person {
@@ -19,6 +20,9 @@ class Person {
 
   @ManyToMany(fetch = FetchType.LAZY, mappedBy = "iscritti")
   private List<Group> gruppi;
+
+  @OneToMany(mappedBy = "account")
+  List<Post> posts;
 
 
 
@@ -65,6 +69,10 @@ class Person {
   
   public List<Group> getGruppi() {
     return gruppi;
+  }  
+  
+  public List<Post> getPosts() {
+    return posts;
   }
   //....
 }
