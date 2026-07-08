@@ -1,1 +1,2 @@
-In questa repository sono contenuti tutti i laboratori svolti personalmente da me durante l'anno didattico 2025/2026 per il corso di programmazione ad oggetti del Politecnico di Torino
+In questa repository sono contenuti alcuni esempi di codice visti durante le lezioni oppure scritti da me per esercitazione. Inoltre, sono contenuti i laboratori svolti durante la preparazione del corso. Quest'ustimi non sono stati rivisitati dopo il conseguimento dell'esame. 
+Voto finale 29/30
